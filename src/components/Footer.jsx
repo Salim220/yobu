@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone } from 'lucide-react'
 import Logo from './Logo'
 import WhatsAppIcon from './WhatsAppIcon'
-import { STORES, WHATSAPP_DISPLAY } from '../lib/constants'
+import { CONTACT_LINES, DELIVERY_LABEL, OPENING_LABEL, STORES } from '../lib/constants'
 import { whatsappLink } from '../lib/format'
 
 const YEAR = new Date().getFullYear()
@@ -50,19 +50,22 @@ export default function Footer() {
 
         <div className="footer-col">
           <h4>Contact</h4>
-          <a href={`tel:+${WHATSAPP_DISPLAY.replace(/\s/g, '')}`}>
-            <Phone size={15} /> {WHATSAPP_DISPLAY}
-          </a>
+          {CONTACT_LINES.map((line, index) => (
+            <a key={line.tel} href={`tel:${line.tel}`}>
+              <Phone size={15} /> {line.number}
+              {index === 0 ? ' (principal)' : ''}
+            </a>
+          ))}
           <p className="footer-note">
-            Paiement Mobile Money et livraison à domicile non proposés actuellement.
-            Méfiez-vous des faux comptes.
+            Livraison à {DELIVERY_LABEL}. {OPENING_LABEL}. Paiement Mobile Money non
+            proposé actuellement. Méfiez-vous des faux comptes.
           </p>
         </div>
       </div>
 
       <div className="container footer-bottom">
         <span>© {YEAR} Yobu — Bénin</span>
-        <span>Cotonou · Calavi · Porto-Novo</span>
+        <span>Cotonou · Calavi · Porto-Novo · Livraison 5 villes · {OPENING_LABEL}</span>
       </div>
     </footer>
   )

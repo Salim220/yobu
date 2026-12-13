@@ -1,32 +1,13 @@
 import { Link } from 'react-router-dom'
-import { AlertTriangle, MessageCircle, Phone } from 'lucide-react'
+import { AlertTriangle, Clock, MapPin, MessageCircle, Phone, Truck } from 'lucide-react'
 import WhatsAppIcon from '../components/WhatsAppIcon'
-import { WHATSAPP_DISPLAY } from '../lib/constants'
-import { whatsappLink } from '../lib/format'
-
-const contacts = [
-  {
-    label: 'Ligne principale',
-    number: WHATSAPP_DISPLAY,
-    tel: '+2290151221222',
-    wa: '2290151221222',
-    note: 'Commandes, disponibilités et informations générales.',
-  },
-  {
-    label: 'Boutique Calavi',
-    number: '+229 01 90 10 53 78',
-    tel: '+2290190105378',
-    wa: '2290190105378',
-    note: 'Informations sur la boutique de Bidossessi.',
-  },
-  {
-    label: 'Boutique Porto-Novo',
-    number: '+229 01 97 66 98 61',
-    tel: '+2290197669861',
-    wa: '2290197669861',
-    note: 'Informations sur la boutique de Gbodje / Octogone.',
-  },
-]
+import {
+  CONTACT_LINES,
+  DELIVERY_CITIES,
+  DELIVERY_LABEL,
+  OPENING_LABEL,
+} from '../lib/constants'
+import { whatsappLink, whatsappLinkTo } from '../lib/format'
 
 export default function Contact() {
   return (
@@ -42,14 +23,15 @@ export default function Contact() {
             <h1>Parlons de votre commande</h1>
             <p>
               WhatsApp est notre canal principal. Écrivez-nous avec le nom de
-              l’article : nous vous confirmons le prix et la boutique de retrait.
+              l’article : nous vous confirmons le prix, la disponibilité et la
+              livraison ou le retrait en boutique.
             </p>
           </div>
         </header>
 
         <div className="contact-layout">
           <div className="contact-list">
-            {contacts.map((contact) => (
+            {CONTACT_LINES.map((contact) => (
               <article key={contact.tel} className="contact-card">
                 <div className="contact-card__head">
                   <span className="contact-icon">
@@ -66,10 +48,7 @@ export default function Contact() {
                 <div className="contact-card__actions">
                   <a
                     className="btn btn--wa btn--sm"
-                    href={whatsappLink(`Bonjour Yobu 👋 Je vous contacte au sujet d’une commande.`).replace(
-                      '2290151221222',
-                      contact.wa,
-                    )}
+                    href={whatsappLinkTo(contact.wa, 'Bonjour Yobu 👋 Je vous contacte au sujet d’une commande.')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -103,26 +82,46 @@ export default function Contact() {
               </a>
             </div>
 
+            <div className="contact-quick contact-quick--delivery">
+              <h3>
+                <Truck size={18} /> Livraison
+              </h3>
+              <p>
+                Nous livrons à <strong>{DELIVERY_LABEL}</strong>.
+              </p>
+              <ul>
+                {DELIVERY_CITIES.map((city) => (
+                  <li key={city}>{city}</li>
+                ))}
+              </ul>
+              <p className="contact-hours">
+                <Clock size={16} /> <strong>{OPENING_LABEL}</strong> — écrivez-nous sur
+                WhatsApp, nous confirmons les délais.
+              </p>
+            </div>
+
+            <div className="contact-quick">
+              <h3>
+                <MapPin size={18} /> Retrait en boutique
+              </h3>
+              <p>Indiquez-nous dans votre message :</p>
+              <ul>
+                <li>le nom de l’article ;</li>
+                <li>la quantité souhaitée ;</li>
+                <li>la boutique de retrait ou la ville de livraison.</li>
+              </ul>
+            </div>
+
             <div className="contact-warning">
               <AlertTriangle size={20} />
               <div>
                 <h3>Restez vigilant</h3>
                 <p>
-                  Aucun paiement Mobile Money ni livraison à domicile n’est proposé
-                  actuellement. Les faux comptes existent : vérifiez toujours le
-                  numéro officiel avant d’envoyer quoi que ce soit.
+                  Le paiement Mobile Money n’est pas proposé actuellement. Les faux
+                  comptes existent : vérifiez toujours le numéro officiel avant
+                  d’envoyer quoi que ce soit.
                 </p>
               </div>
-            </div>
-
-            <div className="contact-quick">
-              <h3>Pour aller plus vite</h3>
-              <p>Indiquez-nous dans votre message :</p>
-              <ul>
-                <li>le nom de l’article ;</li>
-                <li>la quantité souhaitée ;</li>
-                <li>la boutique de retrait (Cotonou, Calavi ou Porto-Novo).</li>
-              </ul>
             </div>
           </aside>
         </div>

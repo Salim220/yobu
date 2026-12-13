@@ -100,7 +100,7 @@ export default function Catalogue() {
             <h1>Tous nos articles</h1>
             <p>
               Prix affichés en francs CFA. La disponibilité est confirmée sur WhatsApp
-              avant tout retrait en boutique.
+              avant toute commande, livraison ou retrait en boutique.
             </p>
           </div>
           <div className="page-head__stat">

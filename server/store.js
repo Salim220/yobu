@@ -121,6 +121,8 @@ export function createProduct(body, list) {
     id: crypto.randomUUID(),
     slug: uniqueSlug(data.name, list),
     ...data,
+    imageOriginal: body.imageOriginal || '',
+    status: 'approved',
     source: body.source || 'admin',
     sourceId: body.sourceId || null,
     createdAt: now,
@@ -232,9 +234,21 @@ export function upsertWhatsAppProducts(items) {
       // on conserve la fiche déjà en place (nom, photo, description éditorialisés)
       // et on ne met à jour que le prix ; les champs vides sont complétés.
       const image = product.image || item.image
+      const imageOriginal = product.imageOriginal || item.imageOriginal || ''
       const description = product.description || item.description
-      if (price !== product.price || image !== product.image || description !== product.description) {
-        Object.assign(product, { price, image, description, updatedAt: new Date().toISOString() })
+      if (
+        price !== product.price ||
+        image !== product.image ||
+        description !== product.description ||
+        imageOriginal !== (product.imageOriginal || '')
+      ) {
+        Object.assign(product, {
+          price,
+          image,
+          imageOriginal,
+          description,
+          updatedAt: new Date().toISOString(),
+        })
         changed = true
         summary.updated += 1
         summary.products.push({ name: product.name, price: product.price, action: 'updated' })
@@ -254,9 +268,12 @@ export function upsertWhatsAppProducts(items) {
         oldPrice: null,
         description: item.description || '',
         image: item.image || '',
+        imageOriginal: item.imageOriginal || '',
         badge: null,
         featured: false,
         inStock: true,
+        // un import WhatsApp reste invisible tant que l’admin ne l’a pas validé
+        status: 'pending',
         source: 'whatsapp-channel',
         sourceId: item.sourceId || null,
         sourceChannel: item.sourceChannel || null,
@@ -282,7 +299,12 @@ export function upsertWhatsAppProducts(items) {
 export function publicProduct(p) {
   return {
     ...p,
+    status: p.status || 'approved',
     price: Number(p.price) || 0,
     oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
   }
+}
+
+export function isPublished(product) {
+  return (product.status || 'approved') === 'approved'
 }

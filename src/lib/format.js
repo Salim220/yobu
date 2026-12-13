@@ -1,3 +1,5 @@
+import { WHATSAPP_NUMBER } from './constants'
+
 const formatter = new Intl.NumberFormat('fr-FR')
 
 export function formatPrice(value) {
@@ -31,8 +33,12 @@ export function relativeDate(value) {
   return `il y a ${months} mois`
 }
 
+export function whatsappLinkTo(number, message) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+}
+
 export function whatsappLink(message) {
-  return `https://wa.me/2290151221222?text=${encodeURIComponent(message)}`
+  return whatsappLinkTo(WHATSAPP_NUMBER, message)
 }
 
 export function orderLink(product, origin = typeof window !== 'undefined' ? window.location.origin : '') {
@@ -43,6 +49,6 @@ export function orderLink(product, origin = typeof window !== 'undefined' ? wind
     `Prix affiché : ${formatPrice(product.price)}`,
   ]
   if (origin && product.slug) lines.push(`Lien : ${origin}/produit/${product.slug}`)
-  lines.push('', 'Merci de me confirmer la disponibilité et la boutique de retrait.')
+  lines.push('', 'Merci de me confirmer la disponibilité et les modalités de retrait ou de livraison.')
   return whatsappLink(lines.join('\n'))
 }

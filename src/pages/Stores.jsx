@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, Clock, MapPin, Phone } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Clock, MapPin, Phone, Truck } from 'lucide-react'
 import WhatsAppIcon from '../components/WhatsAppIcon'
-import { STORES, WHATSAPP_DISPLAY } from '../lib/constants'
+import {
+  CONTACT_LINES,
+  DELIVERY_LABEL,
+  OPENING_LABEL,
+  STORES,
+  WHATSAPP_DISPLAY,
+} from '../lib/constants'
 import { whatsappLink } from '../lib/format'
 
 export default function Stores() {
+  const mainLine = CONTACT_LINES[0]
   return (
     <div className="page">
       <div className="container">
@@ -17,9 +24,9 @@ export default function Stores() {
             <span className="eyebrow eyebrow--plain">Présence au Bénin</span>
             <h1>Trois boutiques, une même équipe</h1>
             <p>
-              Retrouvez Yobu à Cotonou, Calavi et Porto-Novo. Les articles du
-              catalogue sont présentés en boutique — confirmez toujours la disponibilité
-              avant de vous déplacer.
+              Retrouvez Yobu à Cotonou, Calavi et Porto-Novo, avec livraison à{' '}
+              {DELIVERY_LABEL}. Les articles du catalogue sont présentés en
+              boutique — confirmez toujours la disponibilité avant de vous déplacer.
             </p>
           </div>
         </header>
@@ -44,7 +51,7 @@ export default function Stores() {
                   <WhatsAppIcon size={16} />
                   Confirmer un passage
                 </a>
-                <a className="btn btn--ghost btn--sm" href={`tel:+${store.phone}`}>
+                <a className="btn btn--ghost btn--sm" href={`tel:${mainLine.tel}`}>
                   <Phone size={15} /> Appeler
                 </a>
               </div>
@@ -54,22 +61,22 @@ export default function Stores() {
 
         <section className="info-band">
           <div className="info-band__item">
-            <Clock size={20} />
+            <Truck size={20} />
             <div>
-              <h3>Avant de vous déplacer</h3>
+              <h3>Livraison</h3>
               <p>
-                Envoyez un message WhatsApp pour vérifier que l’article souhaité est
-                bien disponible dans la boutique choisie.
+                Disponible à <strong>{DELIVERY_LABEL}</strong>. Précisez votre ville
+                dans le message WhatsApp.
               </p>
             </div>
           </div>
           <div className="info-band__item">
-            <AlertTriangle size={20} />
+            <Clock size={20} />
             <div>
-              <h3>Vigilance</h3>
+              <h3>Horaires</h3>
               <p>
-                Yobu ne propose pas de paiement Mobile Money ni de livraison à
-                domicile pour le moment. Méfiez-vous des faux comptes.
+                <strong>{OPENING_LABEL}</strong> — écrivez-nous sur WhatsApp, nous
+                confirmons la disponibilité et le délai.
               </p>
             </div>
           </div>
@@ -78,8 +85,18 @@ export default function Stores() {
             <div>
               <h3>Nous joindre</h3>
               <p>
-                Numéro principal : {WHATSAPP_DISPLAY}. Vous pouvez aussi appeler
-                directement la boutique de votre choix.
+                Ligne principale : {WHATSAPP_DISPLAY}. Retrouvez les autres lignes
+                sur la page <Link to="/contact">Contact</Link>.
+              </p>
+            </div>
+          </div>
+          <div className="info-band__item">
+            <AlertTriangle size={20} />
+            <div>
+              <h3>Vigilance</h3>
+              <p>
+                Yobu ne propose pas de paiement Mobile Money. Méfiez-vous des faux
+                comptes.
               </p>
             </div>
           </div>

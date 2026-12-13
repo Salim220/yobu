@@ -56,6 +56,15 @@ export const api = {
   product(idOrSlug) {
     return request(`/products/${encodeURIComponent(idOrSlug)}`)
   },
+  adminProducts(token) {
+    return request('/admin/products', { token })
+  },
+  setProductStatus(id, status, token) {
+    return request(`/products/${id}/status`, { method: 'POST', body: { status }, token })
+  },
+  approveAll(token) {
+    return request('/products/approve-all', { method: 'POST', token })
+  },
   categories() {
     return request('/categories')
   },

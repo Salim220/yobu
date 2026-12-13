@@ -7,15 +7,18 @@
     "price": 30000,
     "oldPrice": null,
     "description": "Enceinte karaoké avec deux micros sans fil (et un micro filaire), entrée guitare et son puissant. Parfaite pour les soirées, anniversaires et animations de quartier.",
-    "image": "/images/products/enceinte-bts-1978.jpg",
+    "image": "/images/products/ad-enceinte-bts-1978.jpg",
     "badge": "Coup de cœur",
     "featured": true,
     "inStock": true,
     "sourceId": "3A5B003127F7373CEA74",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-27T14:23:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:22.255Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/enceinte-bts-1978.jpg",
+    "status": "approved",
+    "approvedAt": "2026-12-13T06:38:27.368Z"
   },
   {
     "id": "wa-0002",
@@ -25,14 +28,16 @@
     "price": 55000,
     "oldPrice": null,
     "description": "Machine à coudre Flying Man, robuste et fiable pour vos travaux de couture, retouches et créations. De retour en stock dans toutes nos boutiques.",
-    "image": "/images/products/machine-a-coudre-flying-man.jpg",
+    "image": "/images/products/ad-machine-a-coudre-flying-man.jpg",
     "badge": "Retour en stock",
     "featured": true,
     "inStock": true,
     "sourceId": "3A1CC81B18C8E35BB068",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T22:19:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z"
+    "updatedAt": "2026-12-13T06:41:23.988Z",
+    "imageOriginal": "/images/products/machine-a-coudre-flying-man.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0003",
@@ -42,15 +47,17 @@
     "price": 20000,
     "oldPrice": null,
     "description": "Ventilateur solaire chargeable : il continue de tourner même pendant les coupures. Disponible à Cotonou, Calavi et Porto-Novo.",
-    "image": "/images/products/ventilateur-solaire-20000.jpg",
+    "image": "/images/products/ad-ventilateur-solaire-20000.jpg",
     "badge": null,
     "featured": true,
     "inStock": true,
     "sourceId": "3A44A5D80DFA4276776F",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-27T21:42:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:25.382Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/ventilateur-solaire-20000.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0004",
@@ -60,15 +67,17 @@
     "price": 8500,
     "oldPrice": null,
     "description": "Panneau solaire avec lampe IP65 : 200 W à 8 500 F, 300 W à 10 500 F. Pour l'éclairage et le dépannage à la maison.",
-    "image": "/images/products/panneau-solaire-200w.jpg",
+    "image": "/images/products/ad-panneau-solaire-200w.jpg",
     "badge": "Promo",
     "featured": false,
     "inStock": true,
     "sourceId": "3A5C1DE38BF72C4D12C4",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T11:44:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:26.754Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/panneau-solaire-200w.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0005",
@@ -78,14 +87,16 @@
     "price": 700,
     "oldPrice": null,
     "description": "Petit ventilateur pratique et rechargeable, à 700 F l'unité ou 7 000 F la douzaine. Idéal pour la maison, le bureau ou les déplacements.",
-    "image": "/images/products/mini-ventilateur.jpg",
+    "image": "/images/products/ad-mini-ventilateur.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A03446449D7DFC764BC",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-27T21:37:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z"
+    "updatedAt": "2026-12-13T06:41:28.271Z",
+    "imageOriginal": "/images/products/mini-ventilateur.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0006",
@@ -95,15 +106,17 @@
     "price": 3500,
     "oldPrice": null,
     "description": "Batterie externe 10 000 mAh pour recharger votre téléphone en déplacement. Compacte et pratique.",
-    "image": "/images/products/powerbank-s83-10000.jpg",
+    "image": "/images/products/ad-powerbank-s83-10000.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AB50804BF19497CE64C",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T09:47:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:30.363Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/powerbank-s83-10000.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0007",
@@ -113,15 +126,17 @@
     "price": 5500,
     "oldPrice": null,
     "description": "Batterie externe 20 000 mAh de qualité, pour plusieurs recharges de téléphone. Disponible en boutique.",
-    "image": "/images/products/powerbank-s82-20000.jpg",
+    "image": "/images/products/ad-powerbank-s82-20000.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A0F16AFAAB21DB05F0D",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T09:22:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:33.146Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/powerbank-s82-20000.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0008",
@@ -131,15 +146,17 @@
     "price": 8500,
     "oldPrice": null,
     "description": "Batterie externe 30 000 mAh pour les longues journées loin d'une prise. Disponible dans toutes nos boutiques.",
-    "image": "/images/products/powerbank-s87-30000.jpg",
+    "image": "/images/products/ad-powerbank-s87-30000.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AD13A77B8E911FFC24B",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T09:40:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:35.521Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/powerbank-s87-30000.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0009",
@@ -149,15 +166,17 @@
     "price": 11000,
     "oldPrice": null,
     "description": "Grande capacité 50 000 mAh : rechargez téléphone, écouteurs et petits appareils plusieurs fois. Le modèle le plus costaud de la gamme.",
-    "image": "/images/products/powerbank-s88-50000.jpg",
+    "image": "/images/products/ad-powerbank-s88-50000.jpg",
     "badge": "Grande capacité",
     "featured": true,
     "inStock": true,
     "sourceId": "3A4233C0B2661E7C79A5",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T09:50:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:37.116Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/powerbank-s88-50000.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0010",
@@ -167,15 +186,17 @@
     "price": 4500,
     "oldPrice": null,
     "description": "Montre connectée avec écran tactile et fonctions pratiques au quotidien : notifications, suivi d'activité et plus encore.",
-    "image": "/images/products/montre-smartberry-w008.jpg",
+    "image": "/images/products/ad-montre-smartberry-w008.jpg",
     "badge": null,
     "featured": true,
     "inStock": true,
     "sourceId": "3A0ABF361A16DF4B9073",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:20:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:38.847Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/montre-smartberry-w008.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0011",
@@ -185,15 +206,17 @@
     "price": 500,
     "oldPrice": null,
     "description": "Jolies montres pour enfants, à 500 F l'unité ou 5 000 F la douzaine. Un petit cadeau qui fait toujours plaisir.",
-    "image": "/images/products/montres-enfants.jpg",
+    "image": "/images/products/ad-montres-enfants.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A60BDFE91ADC791AA82",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T10:19:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:40.795Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/montres-enfants.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0012",
@@ -203,15 +226,17 @@
     "price": 7500,
     "oldPrice": null,
     "description": "Étagère à chaussures 7 niveaux avec couvercle anti-poussière et 3 battants. De retour en stock, en quantité limitée.",
-    "image": "/images/products/etagere-chaussures-xjf-307.jpg",
+    "image": "/images/products/ad-etagere-chaussures-xjf-307.jpg",
     "badge": "Retour en stock",
     "featured": true,
     "inStock": true,
     "sourceId": "3AE2B36AE57B32587899",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:26:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:42.136Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/etagere-chaussures-xjf-307.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0013",
@@ -221,15 +246,17 @@
     "price": 33000,
     "oldPrice": null,
     "description": "Étagère élégante et multifonctionnelle avec placard fermé : de nombreux espaces de rangement pour organiser et embellir votre intérieur.",
-    "image": "/images/products/etagere-multifonction.jpg",
+    "image": "/images/products/ad-etagere-multifonction.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AC092B728600BA35B03",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T14:38:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:43.981Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/etagere-multifonction.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0014",
@@ -239,15 +266,17 @@
     "price": 6500,
     "oldPrice": null,
     "description": "Hachoir Fufumix de 3 L pour vos préparations en cuisine : plus rapide, plus propre, plus pratique.",
-    "image": "/images/products/hachoir-fufumix-3l.jpg",
+    "image": "/images/products/ad-hachoir-fufumix-3l.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A4E2270DE52B34ADFA6",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:17:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:45.776Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/hachoir-fufumix-3l.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0015",
@@ -257,15 +286,17 @@
     "price": 9500,
     "oldPrice": null,
     "description": "Souffleur sans fil 48 V avec deux batteries et chargeur intégré. Facilite le nettoyage du jardin, de la cour et de la terrasse.",
-    "image": "/images/products/souffleur-sans-fil-48v.jpg",
+    "image": "/images/products/ad-souffleur-sans-fil-48v.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A509FD6F56F0AEDB5B9",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:21:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:47.354Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/souffleur-sans-fil-48v.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0016",
@@ -275,15 +306,17 @@
     "price": 6500,
     "oldPrice": null,
     "description": "Tuyau d'arrosage de 15 m avec bobine d'enroulement : rangez proprement vos tuyaux après chaque usage.",
-    "image": "/images/products/tuyau-arrosage-15m.jpg",
+    "image": "/images/products/ad-tuyau-arrosage-15m.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A36D3FAC387B4457170",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:18:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:48.607Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/tuyau-arrosage-15m.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0017",
@@ -293,15 +326,17 @@
     "price": 25000,
     "oldPrice": null,
     "description": "Lot de 3 glacières ESKIMO pour vos événements : mariages, baptêmes, fêtes de famille. Elles gardent le frais pendant des heures.",
-    "image": "/images/products/glaciere-eskimo-lot-3.jpg",
+    "image": "/images/products/ad-glaciere-eskimo-lot-3.jpg",
     "badge": "Événements",
     "featured": false,
     "inStock": true,
     "sourceId": "3AF4BA327F895C940FE9",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T15:42:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:49.745Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/glaciere-eskimo-lot-3.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0018",
@@ -311,14 +346,16 @@
     "price": 2500,
     "oldPrice": null,
     "description": "Glacières Fiesta 1,5 L et 5 L, pratiques pour les boissons et les repas en déplacement. Un cadeau utile en fin d'année.",
-    "image": "/images/products/glaciere-fiesta-1-5l-5l.jpg",
+    "image": "/images/products/ad-glaciere-fiesta-1-5l-5l.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AB53D7B61CDB58334CE",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T17:53:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z"
+    "updatedAt": "2026-12-13T06:41:50.842Z",
+    "imageOriginal": "/images/products/glaciere-fiesta-1-5l-5l.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0019",
@@ -328,14 +365,16 @@
     "price": 21000,
     "oldPrice": null,
     "description": "Glacière tropicale pour vos événements et sorties. Grande capacité et bonne conservation du froid.",
-    "image": "/images/products/glaciere-tropicale.jpg",
+    "image": "/images/products/ad-glaciere-tropicale.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AD0C51564390FB167DB",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T17:13:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z"
+    "updatedAt": "2026-12-13T06:41:51.992Z",
+    "imageOriginal": "/images/products/glaciere-tropicale.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0020",
@@ -345,15 +384,17 @@
     "price": 250,
     "oldPrice": null,
     "description": "Savon antiseptique Qmix Paris pour une peau douce et éclairante : 250 F l'unité (petit 90 g), 400 F le grand 190 g. Lots et cartons disponibles.",
-    "image": "/images/products/savon-qmix-paris.jpg",
+    "image": "/images/products/ad-savon-qmix-paris.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AC3BF7E90DC841C56D3",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:20:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:53.532Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/savon-qmix-paris.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0021",
@@ -363,15 +404,17 @@
     "price": 800,
     "oldPrice": null,
     "description": "Gommage corporel 100 % bio : nettoie en profondeur, stimule le renouvellement cellulaire et révèle l'éclat naturel de la peau.",
-    "image": "/images/products/gommage-corporel.jpg",
+    "image": "/images/products/ad-gommage-corporel.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A8AF78CB8081A4043F6",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T08:32:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:54.864Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/gommage-corporel.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0022",
@@ -381,15 +424,17 @@
     "price": 1800,
     "oldPrice": null,
     "description": "Ruban LED de décoration de 5 m avec télécommande, livré en carton. Pour égayer une chambre, un salon ou une façade.",
-    "image": "/images/products/lumiere-led-5m.jpg",
+    "image": "/images/products/ad-lumiere-led-5m.jpg",
     "badge": null,
     "featured": true,
     "inStock": true,
     "sourceId": "3A1B6A10F338B5438C13",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:23:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:56.258Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/lumiere-led-5m.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0023",
@@ -399,15 +444,17 @@
     "price": 1500,
     "oldPrice": null,
     "description": "Chiffres lumineux pour accueillir la nouvelle année avec éclat. Décoration de fête simple à installer.",
-    "image": "/images/products/chiffres-lumineux-2027.jpg",
+    "image": "/images/products/ad-chiffres-lumineux-2027.jpg",
     "badge": "Fêtes",
     "featured": false,
     "inStock": true,
     "sourceId": "3AB9CEF6F7B2FF395E6A",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T10:47:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:57.753Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/chiffres-lumineux-2027.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0024",
@@ -417,15 +464,17 @@
     "price": 2800,
     "oldPrice": null,
     "description": "Support téléphone sur pieds : filmez, dansez ou suivez un cours sans tenir votre téléphone. Stable et réglable.",
-    "image": "/images/products/support-telephone.jpg",
+    "image": "/images/products/ad-support-telephone.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AB7BAD5586150420FA8",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T11:47:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:41:58.999Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/support-telephone.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0025",
@@ -435,15 +484,17 @@
     "price": 1000,
     "oldPrice": null,
     "description": "Seau pratique avec couvercle, 16 L. Pour la maison, le ménage et le stockage.",
-    "image": "/images/products/seau-couvercle-16l.jpg",
+    "image": "/images/products/ad-seau-couvercle-16l.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3AE7D8EAB995E7CBB56E",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T15:40:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:42:00.177Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/seau-couvercle-16l.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0026",
@@ -453,15 +504,17 @@
     "price": 3800,
     "oldPrice": null,
     "description": "Grand bac plastique 100 L, pratique et multifonction. Également disponible en couleur à 3 800 F.",
-    "image": "/images/products/bac-plastique-100l.jpg",
+    "image": "/images/products/ad-bac-plastique-100l.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A37825B62E96F5BE339",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-28T08:41:00.000Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:42:01.492Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/bac-plastique-100l.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0027",
@@ -471,15 +524,17 @@
     "price": 4500,
     "oldPrice": null,
     "description": "Tableau de décoration avec horloge murale intégrée : une touche déco utile pour le salon ou la chambre.",
-    "image": "/images/products/tableau-horloge-murale.jpg",
+    "image": "/images/products/ad-tableau-horloge-murale.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A458E5E54BBBB6F948A",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T14:30:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:42:02.865Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/tableau-horloge-murale.jpg",
+    "status": "approved"
   },
   {
     "id": "wa-0028",
@@ -489,15 +544,17 @@
     "price": 1000,
     "oldPrice": null,
     "description": "Genouillère élastique de maintien, à 1 000 F. Disponible en quantité dans toutes nos boutiques.",
-    "image": "/images/products/genouillere-elastique.jpg",
+    "image": "/images/products/ad-genouillere-elastique.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
     "sourceId": "3A83822B2055E784D7CE",
     "source": "whatsapp-channel",
     "createdAt": "2026-11-30T21:19:00.000Z",
-    "updatedAt": "2026-12-01T09:00:00.000Z",
-    "sourceChannel": "MARTISTORE OFFICIEL"
+    "updatedAt": "2026-12-13T06:42:04.211Z",
+    "sourceChannel": "MARTISTORE OFFICIEL",
+    "imageOriginal": "/images/products/genouillere-elastique.jpg",
+    "status": "approved"
   },
   {
     "id": "26bdca49-79fa-4fcf-9dc7-4172cdf8d8dd",
@@ -514,7 +571,8 @@
     "sourceId": "3ABC2BB0CC24112F7ACC",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.193Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "529a445f-f8b4-4053-bf54-e5ff6a901970",
@@ -531,7 +589,8 @@
     "sourceId": "3A9769C559551BE0AD56",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.197Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "75b40fc3-e227-45f0-865e-ad70fe09e5dc",
@@ -548,7 +607,8 @@
     "sourceId": "3A5860AA3F6925524C61",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.198Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "3b1c2a47-110e-408c-9cfd-278c9cd452f3",
@@ -565,7 +625,8 @@
     "sourceId": "3AC27B4FFD06C6C19434",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.198Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "dd6549cd-0139-4983-8f19-51deda35c920",
@@ -582,7 +643,8 @@
     "sourceId": "3AA596C2F1968D5EF343",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.200Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "6ac1a63e-9e0b-4db5-b6df-9a2d9c0917d4",
@@ -592,7 +654,7 @@
     "price": 300,
     "oldPrice": null,
     "description": "Chapeau de noël 2026 pour tous à seulement 300f\n3000 douzaine",
-    "image": "/images/products/wa-0a25afbb1b.jpg",
+    "image": "/images/products/ad-wa-0a25afbb1b.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -600,7 +662,9 @@
     "sourceId": "3A97A6A3DF9F409E2E37",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.200Z",
-    "updatedAt": "2026-12-12T08:54:26.908Z"
+    "updatedAt": "2026-12-13T06:42:05.236Z",
+    "imageOriginal": "/images/products/wa-0a25afbb1b.jpg",
+    "status": "approved"
   },
   {
     "id": "fba6c8cb-9784-47b2-be1e-cebae482f67c",
@@ -617,7 +681,8 @@
     "sourceId": "3AAB9965EA1B6E8020AB",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.202Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "470b4c9d-3a2c-4438-a229-a026325029ec",
@@ -634,7 +699,8 @@
     "sourceId": "3AF54E16071E673715F9",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.205Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "fefc3af2-545c-4acc-873e-878094598ef3",
@@ -651,7 +717,8 @@
     "sourceId": "3AC8A9C026883BB334FF",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.206Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "1c30b8ce-e0d4-4924-aa50-f00daf759be1",
@@ -668,7 +735,8 @@
     "sourceId": "3A68A73A12A9B76FB1C6",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.206Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "ff6ec9f8-fb0d-4da0-86a8-5673494c1259",
@@ -685,7 +753,8 @@
     "sourceId": "3AF742DBA824403F806A",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.208Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "abfb651e-4de1-403c-8419-7bd12953d189",
@@ -695,7 +764,7 @@
     "price": 1000,
     "oldPrice": null,
     "description": "Votre balais est de retour et de seulement 1000f liquidation\nPour 1200 disponible également\nDisponible à Porto et calavi",
-    "image": "/images/products/wa-c482f0b038.jpg",
+    "image": "/images/products/ad-wa-c482f0b038.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -703,7 +772,9 @@
     "sourceId": "3A03E5474284E64533B0",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.208Z",
-    "updatedAt": "2026-12-12T08:54:26.908Z"
+    "updatedAt": "2026-12-13T06:42:06.587Z",
+    "imageOriginal": "/images/products/wa-c482f0b038.jpg",
+    "status": "approved"
   },
   {
     "id": "71761e66-c120-45a2-8f9b-4bb860f8da69",
@@ -713,7 +784,7 @@
     "price": 400,
     "oldPrice": null,
     "description": "Pinces immédiatement disponible à 400f et 4000 dz",
-    "image": "/images/products/wa-d52bd21d65.jpg",
+    "image": "/images/products/ad-wa-d52bd21d65.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -721,7 +792,9 @@
     "sourceId": "3A227ED8A365094F54EC",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.209Z",
-    "updatedAt": "2026-12-12T08:54:26.908Z"
+    "updatedAt": "2026-12-13T06:42:08.182Z",
+    "imageOriginal": "/images/products/wa-d52bd21d65.jpg",
+    "status": "approved"
   },
   {
     "id": "f88dfc93-b418-4196-8d3a-df95ac11d95e",
@@ -738,7 +811,8 @@
     "sourceId": "3A839D3E3A342661566D",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.209Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "4bbccac7-e2e0-44b8-9476-63c92d4cf536",
@@ -755,7 +829,8 @@
     "sourceId": "3A37678AD806200AA4CF",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.210Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "344ff9d6-44c6-41cb-bfe7-526c25f58709",
@@ -772,7 +847,8 @@
     "sourceId": "3A87E654639455557CDF",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.211Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "c6822d06-5781-4fb0-8e98-8025f29a96e7",
@@ -789,7 +865,8 @@
     "sourceId": "3A5D316A5AB16CBB0FD7",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.212Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "c178eb89-0bd8-413f-8b29-240144440ac8",
@@ -806,7 +883,8 @@
     "sourceId": "3A043F1C3B6FE445F7F0",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.212Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "d7ae2f2d-f155-4fb2-bfa1-186e06507c42",
@@ -816,7 +894,7 @@
     "price": 150,
     "oldPrice": null,
     "description": "Comprimé de toilette à 150f et 1500 dz",
-    "image": "/images/products/wa-b82a8d1ca6.jpg",
+    "image": "/images/products/ad-wa-b82a8d1ca6.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -824,7 +902,9 @@
     "sourceId": "3AD2C2810C2D2E136D36",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.213Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T06:42:09.610Z",
+    "imageOriginal": "/images/products/wa-b82a8d1ca6.jpg",
+    "status": "approved"
   },
   {
     "id": "01cb3070-c1cd-448d-8de8-b742e63ff086",
@@ -841,7 +921,8 @@
     "sourceId": "3A94C63B9D5DF6DBA79A",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.213Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "11eaa294-6196-4324-8884-8669d12c033b",
@@ -858,7 +939,8 @@
     "sourceId": "3AACA9D27621229CE944",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.214Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "c1884870-e01f-4e93-bd86-880853da1200",
@@ -875,7 +957,8 @@
     "sourceId": "3A5532CC86FC8F455F1B",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-12T08:50:10.215Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "96223148-b51f-4663-8c89-57235fb7887d",
@@ -893,7 +976,8 @@
     "sourceId": "3A95B29564C7CC64C6C9",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "c65ba329-35be-4521-ad43-a9c45a7d7f88",
@@ -911,7 +995,8 @@
     "sourceId": "3A3ED82794ADE07D96FB",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "7420ac38-30bb-4d87-93eb-0b3206df3b31",
@@ -929,7 +1014,8 @@
     "sourceId": "3A410574DAFCCFF046FA",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "6a91172f-5260-4990-9f80-7658dfd636c0",
@@ -947,7 +1033,8 @@
     "sourceId": "3A87075044F8598D91E2",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "42826eb5-d6e7-44b3-829e-9d7e24165047",
@@ -965,7 +1052,8 @@
     "sourceId": "3A0867F3E324044D769C",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "876fa5fe-017f-43cf-8ae4-6d1f19c5ba11",
@@ -983,7 +1071,8 @@
     "sourceId": "3AA67040FB9337464E83",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "d379d961-d8c4-40c0-b9a3-e352fc863442",
@@ -1001,7 +1090,8 @@
     "sourceId": "3A8C16AA340CFCF58B97",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "5b97c367-1552-45ff-bf9a-6d32a2faf6e6",
@@ -1019,7 +1109,8 @@
     "sourceId": "3AC3B84299548DD062DE",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "57b0b058-b754-4ec8-bf8a-9e294c67002f",
@@ -1037,7 +1128,8 @@
     "sourceId": "3AD82A5038BF21C04DF3",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.859Z",
-    "updatedAt": "2026-12-13T05:47:55.859Z"
+    "updatedAt": "2026-12-13T05:47:55.859Z",
+    "status": "approved"
   },
   {
     "id": "df7096d9-1e46-4401-8468-f2e20098efb1",
@@ -1047,7 +1139,7 @@
     "price": 1000,
     "oldPrice": null,
     "description": "Chic seau avec couvercle disponible à 1000f cadeau mes amours",
-    "image": "/images/products/wa-779731a69e.jpg",
+    "image": "/images/products/ad-wa-779731a69e.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -1055,7 +1147,9 @@
     "sourceId": "2A152A2649A3553D1B55",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T06:42:10.658Z",
+    "imageOriginal": "/images/products/wa-779731a69e.jpg",
+    "status": "approved"
   },
   {
     "id": "5910f471-9790-48c6-b43d-8b44beed4a1c",
@@ -1073,7 +1167,8 @@
     "sourceId": "3AFA10448EC4944F314D",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "d3ebc5bb-2d16-4b79-bb49-897b4957c2d6",
@@ -1083,7 +1178,7 @@
     "price": 2500,
     "oldPrice": null,
     "description": "Des gobelet que vous pouvez transporter partout , servie de l’eau et prendre vos bouillie avec sont déjà disponibles ooh à 250f l’unité et la dz a 2500f",
-    "image": "/images/products/wa-c7260c1d01.jpg",
+    "image": "/images/products/ad-wa-c7260c1d01.jpg",
     "badge": null,
     "featured": false,
     "inStock": true,
@@ -1091,7 +1186,9 @@
     "sourceId": "3A769AB7823BC513B1FC",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T06:42:11.936Z",
+    "imageOriginal": "/images/products/wa-c7260c1d01.jpg",
+    "status": "approved"
   },
   {
     "id": "419c1aa0-dcfc-4b6b-b9d9-3e7d7998dc90",
@@ -1109,7 +1206,8 @@
     "sourceId": "3A77068A48EF32B593BD",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "d2a940da-2ba7-47a2-8e51-ae16d434cf38",
@@ -1127,7 +1225,8 @@
     "sourceId": "3AAB093044B52BAE7200",
     "sourceChannel": "AKUESLEY STORE UNIQUE",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "bb0eb2a3-0267-4b66-9150-6a52b40939b8",
@@ -1145,7 +1244,8 @@
     "sourceId": "3A30CA3903D976A3AF3C",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.860Z",
-    "updatedAt": "2026-12-13T05:47:55.860Z"
+    "updatedAt": "2026-12-13T05:47:55.860Z",
+    "status": "approved"
   },
   {
     "id": "5d362118-dca9-46a6-8055-85289c946b4d",
@@ -1163,7 +1263,8 @@
     "sourceId": "3A45E3B7E93881ACEA97",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.861Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   },
   {
     "id": "a22265a0-98aa-40ac-82b2-077f31b49d3b",
@@ -1181,6 +1282,7 @@
     "sourceId": "3A04B2AB8F469773BAA7",
     "sourceChannel": "MARTISTORE OFFICIEL",
     "createdAt": "2026-12-13T05:47:55.861Z",
-    "updatedAt": "2026-12-13T05:47:55.861Z"
+    "updatedAt": "2026-12-13T05:47:55.861Z",
+    "status": "approved"
   }
 ]

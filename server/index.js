@@ -9,6 +9,7 @@ import {
   DATA_FILE,
   UPLOAD_DIR,
   createProduct,
+  isPublished,
   publicProduct,
   readProducts,
   readSyncState,
@@ -97,7 +98,8 @@ app.get('/api/products', (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase()
   const category = String(req.query.category || '').trim()
   const featured = req.query.featured === '1'
-  let list = readProducts()
+  // Seuls les articles validés par l’admin sont visibles par les visiteurs.
+  let list = readProducts().filter(isPublished)
 
   if (category && category !== 'Tous') list = list.filter((p) => p.category === category)
   if (featured) list = list.filter((p) => p.featured)
@@ -122,7 +124,42 @@ app.get('/api/products/:idOrSlug', (req, res) => {
   const key = req.params.idOrSlug
   const list = readProducts()
   const product = list.find((p) => p.id === key || p.slug === key)
+  if (!product || !isPublished(product)) return res.status(404).json({ error: 'Produit introuvable.' })
+  res.json(publicProduct(product))
+})
+
+app.get('/api/admin/products', auth, (_req, res) => {
+  res.json(readProducts().map(publicProduct))
+})
+
+app.post('/api/products/approve-all', auth, (_req, res) => {
+  const list = readProducts()
+  const now = new Date().toISOString()
+  let approved = 0
+  for (const product of list) {
+    if (!isPublished(product)) {
+      product.status = 'approved'
+      product.approvedAt = now
+      product.updatedAt = now
+      approved += 1
+    }
+  }
+  if (approved) writeProducts(list)
+  res.json({ ok: true, approved })
+})
+
+app.post('/api/products/:id/status', auth, (req, res) => {
+  const status = String(req.body?.status || '')
+  if (!['pending', 'approved', 'rejected'].includes(status)) {
+    return res.status(400).json({ error: 'Statut inconnu.' })
+  }
+  const list = readProducts()
+  const product = list.find((p) => p.id === req.params.id)
   if (!product) return res.status(404).json({ error: 'Produit introuvable.' })
+  product.status = status
+  product.updatedAt = new Date().toISOString()
+  if (status === 'approved') product.approvedAt = product.updatedAt
+  writeProducts(list)
   res.json(publicProduct(product))
 })
 
@@ -224,7 +261,12 @@ app.post('/api/sync', auth, async (req, res) => {
 /* ------------------------------------------------------------ SPA + infos */
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, products: readProducts().length })
+  const list = readProducts()
+  res.json({
+    ok: true,
+    products: list.filter(isPublished).length,
+    pending: list.filter((product) => !isPublished(product)).length,
+  })
 })
 
 app.use(express.static(DIST_DIR))

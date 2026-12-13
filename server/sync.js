@@ -8,6 +8,7 @@ import {
   upsertWhatsAppProducts,
   writeSyncState,
 } from './store.js'
+import { buildAdVisual } from './ad-image.js'
 
 // Chaînes suivies par le compte WhatsApp du PC. Les noms servent à retrouver
 // la conversation dans l’interface ; les identifiants `@newsletter` servent
@@ -780,7 +781,24 @@ async function captureImage(cdp, messageId) {
         const filename = `wa-${hash}.jpg`
         const target = path.join(PRODUCT_IMAGES_DIR, filename)
         if (!fs.existsSync(target)) fs.writeFileSync(target, buffer)
-        return `/images/products/${filename}`
+        const originalUrl = `/images/products/${filename}`
+
+        // Chaque photo synchronisée devient un visuel publicitaire prêt à
+        // publier : produit inchangé, lumière/netteté améliorées, décor sobre
+        // et zones libres pour un titre ou un prix. En cas d’échec, on garde
+        // simplement la photo d’origine.
+        const adName = `ad-${hash}.jpg`
+        const adTarget = path.join(PRODUCT_IMAGES_DIR, adName)
+        try {
+          if (!fs.existsSync(adTarget)) await buildAdVisual(target, adTarget)
+          return {
+            image: `/images/products/${adName}`,
+            imageOriginal: originalUrl,
+          }
+        } catch (error) {
+          console.warn('[sync] visuel publicitaire impossible :', error.message)
+          return { image: originalUrl, imageOriginal: originalUrl }
+        }
       }
     }
   }
@@ -857,9 +875,10 @@ export async function runWhatsAppSync(options = {}) {
         for (const candidate of candidates) {
           if (imagesCaptured >= MAX_IMAGES_PER_RUN) break
           if (!candidate.imageMessageId) continue
-          const url = await captureImage(cdp, candidate.imageMessageId)
-          if (url) {
-            candidate.image = url
+          const visual = await captureImage(cdp, candidate.imageMessageId)
+          if (visual) {
+            candidate.image = visual.image
+            candidate.imageOriginal = visual.imageOriginal
             captured += 1
             imagesCaptured += 1
           }

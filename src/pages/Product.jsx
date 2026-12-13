@@ -7,7 +7,7 @@ import {
   MessageCircle,
   PackageCheck,
   ShieldCheck,
-  Store,
+  Truck,
 } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
@@ -150,10 +150,11 @@ export default function Product() {
                 <ShieldCheck size={17} /> Prix affiché en FCFA, confirmé par message
               </li>
               <li>
-                <Store size={17} /> Retrait en boutique à Cotonou, Calavi ou Porto-Novo
+                <Truck size={17} /> Livraison à Cotonou, Abomey Calavi, Parakou, Djougou
+                et Natitingou
               </li>
               <li>
-                <BadgeCheck size={17} /> Article présenté par Yobu
+                <BadgeCheck size={17} /> Retrait en boutique · Ouvert 24h/24
               </li>
             </ul>
 

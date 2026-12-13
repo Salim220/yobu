@@ -7,6 +7,7 @@ commande via WhatsApp et espace d’administration du catalogue.
 
 - Front : React 19 + Vite 8 + React Router
 - API : Express 5 + stockage JSON + upload d’images (multer)
+- Visuels : génération locale des images publicitaires avec `sharp` (aucune IA externe)
 - Synchronisation : lecture des chaînes WhatsApp fournisseurs **PLAZA STORE GROSSISTE CHINE**,
   **AKUESLEY STORE UNIQUE** et **MARTISTORE OFFICIEL** tous les 3 jours
 
@@ -51,6 +52,37 @@ npm start
 L’espace admin permet d’ajouter, modifier, supprimer ou masquer un produit, d’importer une image
 (JPEG/PNG/WebP, 6 Mo max), de mettre un article en avant, de le passer en rupture, de restaurer le
 catalogue de départ et de lancer une synchronisation.
+
+### Validation des nouveaux imports
+
+Chaque produit découvert par la synchronisation est créé avec le statut **À valider** : il reste
+invisible sur le site public tant que l’admin ne l’a pas publié. Le tableau de bord affiche le nombre
+d’articles en attente et permet de :
+
+- publier un article ou tout le lot en attente ;
+- retirer un article déjà publié de la vue des visiteurs (statut **Retiré**) ;
+- remettre un article en attente de validation.
+
+Les articles déjà visibles avant la mise en place de ce contrôle sont conservés en **Publié** : aucun
+produit existant n’est supprimé par la synchronisation.
+
+## Visuels publicitaires
+
+Chaque photo récupérée depuis une chaîne est transformée automatiquement en visuel prêt à publier :
+
+- photo d’origine conservée dans `imageOriginal` (aucune forme, couleur, logo ou détail modifié) ;
+- lumière et netteté légèrement améliorées, sans retouche créative ;
+- composition 1080 × 1080 px : fond flouté dérivé de la photo, produit net centré, ombre réaliste ;
+- zones libres en haut et en bas pour un futur titre, un prix ou un bouton ;
+- aucun texte, logo, prix ni caractéristique ajouté par le générateur.
+
+Les visuels sont enregistrés à côté des photos dans `public/images/products/` (préfixe `ad-`).
+Pour rattraper les produits synchronisés avant cette fonctionnalité :
+
+```bash
+npm run ads            # crée les visuels manquants
+npm run ads -- --force # régénère tous les visuels
+```
 
 ## Synchronisation WhatsApp
 
@@ -112,14 +144,18 @@ Désactiver le planificateur : `AUTO_SYNC=0`.
 - Les produits importés depuis WhatsApp portent `source: "whatsapp-channel"` et sont reconnaissables
   dans l’admin. Les fiches existantes gardent leur nom, photo et description ; seul le prix est mis à
   jour lorsqu’un code modèle ou un nom exact correspond.
+- Chaque nouvel import arrive en **À valider** ; l’admin publie le lot avant son affichage public.
 
 ## API
 
 | Méthode | Route | Auth | Rôle |
 | --- | --- | --- | --- |
 | `POST` | `/api/login` | — | Connexion admin, renvoie un jeton 12 h |
-| `GET` | `/api/products` | — | Liste (`q`, `category`, `featured`, `sort`) |
-| `GET` | `/api/products/:idOrSlug` | — | Fiche produit |
+| `GET` | `/api/products` | — | Liste des articles publiés (`q`, `category`, `featured`, `sort`) |
+| `GET` | `/api/products/:idOrSlug` | — | Fiche produit publiée |
+| `GET` | `/api/admin/products` | Bearer | Tous les articles, quel que soit leur statut |
+| `POST` | `/api/products/approve-all` | Bearer | Publier tous les articles en attente |
+| `POST` | `/api/products/:id/status` | Bearer | Changer la visibilité (`pending`, `approved`, `rejected`) |
 | `POST` | `/api/products` | Bearer | Créer |
 | `PUT` | `/api/products/:id` | Bearer | Modifier |
 | `DELETE` | `/api/products/:id` | Bearer | Supprimer |
@@ -127,7 +163,7 @@ Désactiver le planificateur : `AUTO_SYNC=0`.
 | `POST` | `/api/upload` | Bearer | Importer une image (`image`) |
 | `GET` | `/api/sync/status` | Bearer | État de la synchronisation |
 | `POST` | `/api/sync` | Bearer | Lancer (`{ "full": true }` pour tout relire) |
-| `GET` | `/api/health` | — | Santé + nombre de produits |
+| `GET` | `/api/health` | — | Santé + nombre d’articles publiés / en attente |
 
 Authentification : `Authorization: Bearer <jeton>`.
 
@@ -138,6 +174,8 @@ server/
   index.js        API, auth, upload, planificateur, SPA
   store.js        stockage JSON, CRUD, fusion WhatsApp
   sync.js         lecture des chaînes WhatsApp (CDP), analyse des annonces
+  ad-image.js     génération des visuels publicitaires (sharp)
+  generate-ads.js rattrapage des visuels existants (`npm run ads`)
   seed.js         réinitialisation du catalogue
   data/           produits, catalogue de départ, état de synchronisation
 src/
@@ -151,8 +189,10 @@ public/
 
 ## Notes
 
-- Contact uniquement via les numéros WhatsApp affichés : **+229 01 51 22 12 22** (principal),
-  **+229 01 90 10 53 78**, **+229 01 97 66 98 61**.
-- Aucune information de livraison, de paiement mobile ou d’horaires n’est inventée : le site renvoie
-  vers WhatsApp pour confirmation.
+- Contact uniquement via les numéros WhatsApp affichés : **+229 01 56 68 31 17** (principal),
+  **+229 01 59 50 57 50**, **+229 01 92 20 18 70**.
+- Livraison disponible à **Cotonou, Abomey Calavi, Parakou, Djougou et Natitingou**.
+- **Ouvert 24h/24** : le site renvoie vers WhatsApp pour confirmer la disponibilité, le prix et les
+  modalités de livraison ou de retrait.
+- Aucun paiement Mobile Money n’est proposé ; le site invite à se méfier des faux comptes.
 - Le logo et la charte actuels sont des **placeholders** en attendant les fichiers officiels.

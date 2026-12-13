@@ -5,7 +5,7 @@ import ProductCard from '../components/ProductCard'
 import CategoryIcon from '../components/CategoryIcon'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { api } from '../lib/api'
-import { CATEGORIES, CATEGORY_META, STORES } from '../lib/constants'
+import { CATEGORIES, CATEGORY_META, OPENING_LABEL, STORES } from '../lib/constants'
 import { whatsappLink } from '../lib/format'
 
 export default function Home() {
@@ -42,15 +42,13 @@ export default function Home() {
           <div className="hero-copy">
             <span className="eyebrow">
               <span className="dot" />
-              Cotonou · Calavi · Porto-Novo
+              Livraison 5 villes · {OPENING_LABEL}
             </span>
             <h1>
               L’équipement qui fait <em>tourner la maison</em>.
             </h1>
             <p>
-              Enceintes karaoké, ventilateurs solaires, power banks, électroménager et
-              articles du quotidien. Choisissez sur le site, commandez sur WhatsApp,
-              retirez en boutique.
+              
             </p>
             <div className="hero-actions">
               <Link to="/catalogue" className="btn btn--primary btn--lg">
@@ -75,21 +73,24 @@ export default function Home() {
                 <ShieldCheck size={17} /> Prix affichés en FCFA
               </li>
               <li>
-                <MessageCircle size={17} /> Réponse directe sur WhatsApp
+                <Truck size={17} /> Livraison dans 5 villes
+              </li>
+              <li>
+                <MessageCircle size={17} /> {OPENING_LABEL} sur WhatsApp
               </li>
             </ul>
           </div>
 
           <div className="hero-visual">
             <div className="hero-card hero-card--main">
-              <img src="/images/products/enceinte-bts-1978.jpg" alt="Enceinte karaoké Yobu" />
+              <img src="/images/products/ad-enceinte-bts-1978.jpg" alt="Enceinte karaoké Yobu" />
               <span className="hero-tag">Coup de cœur</span>
             </div>
             <div className="hero-card hero-card--small hero-card--top">
-              <img src="/images/products/ventilateur-solaire-20000.jpg" alt="Ventilateur solaire rechargeable" />
+              <img src="/images/products/ad-ventilateur-solaire-20000.jpg" alt="Ventilateur solaire rechargeable" />
             </div>
             <div className="hero-card hero-card--small hero-card--bottom">
-              <img src="/images/products/powerbank-s88-50000.jpg" alt="Power bank grande capacité" />
+              <img src="/images/products/ad-powerbank-s88-50000.jpg" alt="Power bank grande capacité" />
             </div>
             <div className="hero-bubble">
               <strong>11 000 F</strong>
@@ -185,14 +186,18 @@ export default function Home() {
               <li>
                 <span>3</span>
                 <div>
-                  <strong>Convenez du retrait</strong>
-                  <p>Notre équipe vous confirme la disponibilité et la boutique.</p>
+                  <strong>Choisissez livraison ou retrait</strong>
+                  <p>
+                    Notre équipe confirme la disponibilité, le délai et le mode de
+                    réception.
+                  </p>
                 </div>
               </li>
             </ol>
             <p className="fine-print">
-              Aucun paiement Mobile Money ni livraison à domicile n’est proposé
-              actuellement. Méfiez-vous des faux comptes.
+              Livraison disponible à Cotonou, Abomey Calavi, Parakou, Djougou et
+              Natitingou. {OPENING_LABEL}. Aucun paiement Mobile Money n’est proposé
+              actuellement — méfiez-vous des faux comptes.
             </p>
           </div>
 
@@ -212,8 +217,8 @@ export default function Home() {
             <div className="store-note">
               <Truck size={18} />
               <p>
-                Retrait uniquement en boutique pour le moment. Confirmez toujours
-                votre passage avec un message.
+                Livraison à Cotonou, Abomey Calavi, Parakou, Djougou et Natitingou.
+                Confirmez toujours votre commande avec un message.
               </p>
             </div>
           </div>

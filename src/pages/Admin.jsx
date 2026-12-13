@@ -14,6 +14,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react'
@@ -36,6 +37,14 @@ const EMPTY_FORM = {
   inStock: true,
 }
 
+const statusOf = (product) => product.status || 'approved'
+
+const STATUS_LABELS = {
+  pending: 'À valider',
+  approved: 'Publié',
+  rejected: 'Retiré',
+}
+
 export default function Admin() {
   const [token, setTokenState] = useState(() => getToken())
   const [password, setPassword] = useState('')
@@ -48,6 +57,8 @@ export default function Admin() {
   const [listError, setListError] = useState('')
   const [query, setQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('Tous')
+  const [statusFilter, setStatusFilter] = useState('Tous')
+  const [approving, setApproving] = useState(false)
 
   const [syncInfo, setSyncInfo] = useState(null)
   const [syncing, setSyncing] = useState(false)
@@ -69,18 +80,20 @@ export default function Admin() {
     setSyncInfo(null)
   }, [])
 
-  const loadProducts = useCallback(async () => {
+  const loadProducts = useCallback(async (sessionToken = token) => {
+    if (!sessionToken) return
     setLoading(true)
     setListError('')
     try {
-      const list = await api.products()
+      const list = await api.adminProducts(sessionToken)
       setProducts(list)
     } catch (error) {
+      if (error.status === 401) logout()
       setListError(error.message || 'Impossible de charger les produits.')
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [logout, token])
 
   const loadSync = useCallback(
     async (sessionToken) => {
@@ -110,19 +123,25 @@ export default function Admin() {
     const search = query.trim().toLowerCase()
     return products.filter((product) => {
       if (categoryFilter !== 'Tous' && product.category !== categoryFilter) return false
+      if (statusFilter !== 'Tous' && statusOf(product) !== statusFilter) return false
       if (!search) return true
       return `${product.name} ${product.category} ${product.description}`.toLowerCase().includes(search)
     })
-  }, [products, query, categoryFilter])
+  }, [products, query, categoryFilter, statusFilter])
+
+  const pendingCount = useMemo(
+    () => products.filter((product) => statusOf(product) === 'pending').length,
+    [products],
+  )
 
   const stats = useMemo(
     () => ({
       total: products.length,
+      pending: pendingCount,
       featured: products.filter((product) => product.featured).length,
-      out: products.filter((product) => product.inStock === false).length,
       synced: products.filter((product) => product.source === 'whatsapp-channel').length,
     }),
-    [products],
+    [products, pendingCount],
   )
 
   async function handleLogin(event) {
@@ -252,6 +271,39 @@ export default function Admin() {
     }
   }
 
+  async function handleStatus(product, status) {
+    const labels = { approved: 'Publier', rejected: 'Retirer', pending: 'Remettre à valider' }
+    if (
+      status === 'rejected' &&
+      !window.confirm(`Retirer « ${product.name} » de la vue des visiteurs ? Il restera dans l’admin.`)
+    ) {
+      return
+    }
+    try {
+      await api.setProductStatus(product.id, status, token)
+      setToast(`${labels[status] || 'Statut mis à jour'} : ${product.name}.`)
+      await loadProducts()
+    } catch (error) {
+      if (error.status === 401) logout()
+      window.alert(error.message || 'Mise à jour impossible.')
+    }
+  }
+
+  async function handleApproveAll() {
+    if (!window.confirm(`Publier les ${pendingCount} article(s) en attente de validation ?`)) return
+    setApproving(true)
+    try {
+      const result = await api.approveAll(token)
+      setToast(`${result.approved} article(s) publié(s).`)
+      await loadProducts()
+    } catch (error) {
+      if (error.status === 401) logout()
+      window.alert(error.message || 'Validation impossible.')
+    } finally {
+      setApproving(false)
+    }
+  }
+
   async function handleReset() {
     if (!window.confirm('Restaurer le catalogue de départ ? Les modifications et ajouts seront remplacés.')) return
     try {
@@ -331,8 +383,8 @@ export default function Admin() {
             <span className="eyebrow eyebrow--plain">Tableau de bord</span>
             <h1>Vos produits</h1>
             <p>
-              Ajoutez, modifiez ou masquez un article. La synchronisation WhatsApp
-              importe les nouveautés des chaînes fournisseurs suivies.
+              Ajoutez, modifiez ou retirez un article. Les nouveautés importées des
+              chaînes WhatsApp attendent votre validation avant d’apparaître sur le site.
             </p>
           </div>
           <div className="admin-hero__actions">
@@ -348,18 +400,41 @@ export default function Admin() {
             <span>produits</span>
           </div>
           <div className="admin-stat">
-            <strong>{stats.featured}</strong>
-            <span>en avant</span>
+            <strong>{stats.pending}</strong>
+            <span>à valider</span>
           </div>
           <div className="admin-stat">
-            <strong>{stats.out}</strong>
-            <span>en rupture</span>
+            <strong>{stats.featured}</strong>
+            <span>en avant</span>
           </div>
           <div className="admin-stat">
             <strong>{stats.synced}</strong>
             <span>issus des chaînes</span>
           </div>
         </section>
+
+        {pendingCount > 0 ? (
+          <section className="admin-pending">
+            <div>
+              <strong>
+                <ShieldCheck size={17} /> {pendingCount} article(s) en attente de validation
+              </strong>
+              <p>
+                Les nouveaux imports WhatsApp restent invisibles sur le site tant qu’un
+                membre de l’équipe ne les a pas publiés.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={handleApproveAll}
+              disabled={approving}
+            >
+              {approving ? <Loader2 size={15} className="spin" /> : <Check size={15} />}
+              Tout publier
+            </button>
+          </section>
+        ) : null}
 
         <section className="sync-panel">
           <div className="sync-panel__copy">
@@ -424,6 +499,9 @@ export default function Admin() {
                   {syncFeedback.result.summary.updated} mise(s) à jour,{' '}
                   {syncFeedback.result.summary.skipped} ignoré(s) —{' '}
                   {syncFeedback.result.details.imagesCaptured} image(s) récupérée(s).
+                  {syncFeedback.result.summary.created > 0
+                    ? ` Les ${syncFeedback.result.summary.created} nouvel(nouveaux) article(s) attend(ent) votre validation.`
+                    : ''}
                 </p>
                 {syncFeedback.result.details.channels?.length ? (
                   <ul className="sync-report">
@@ -463,6 +541,12 @@ export default function Admin() {
                 onChange={(event) => setQuery(event.target.value)}
               />
             </div>
+            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
+              <option value="Tous">Toutes les visibilités</option>
+              <option value="pending">À valider</option>
+              <option value="approved">Publiés</option>
+              <option value="rejected">Retirés</option>
+            </select>
             <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
               <option value="Tous">Toutes les catégories</option>
               {CATEGORIES.map((category) => (
@@ -499,7 +583,7 @@ export default function Admin() {
               </thead>
               <tbody>
                 {filtered.map((product) => (
-                  <tr key={product.id}>
+                  <tr key={product.id} className={statusOf(product) === 'pending' ? 'admin-row--pending' : undefined}>
                     <td>
                       <div className="admin-product">
                         <span className="admin-thumb">
@@ -520,6 +604,18 @@ export default function Admin() {
                       <span className={`admin-pill${product.inStock === false ? ' admin-pill--out' : ''}`}>
                         {product.inStock === false ? 'Rupture' : 'En stock'}
                       </span>
+                      <span
+                        className={`admin-pill admin-pill--${statusOf(product)}`}
+                        title={
+                          statusOf(product) === 'pending'
+                            ? 'Invisible pour les visiteurs'
+                            : statusOf(product) === 'rejected'
+                              ? 'Retiré de la vue des visiteurs'
+                              : 'Visible sur le site'
+                        }
+                      >
+                        {STATUS_LABELS[statusOf(product)]}
+                      </span>
                       {product.featured ? <span className="admin-pill admin-pill--star">En avant</span> : null}
                     </td>
                     <td>
@@ -529,15 +625,38 @@ export default function Admin() {
                     </td>
                     <td>
                       <div className="admin-row-actions">
-                        <a
-                          className="icon-btn"
-                          href={`/produit/${product.slug}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Voir ${product.name}`}
-                        >
-                          <Eye size={16} />
-                        </a>
+                        {statusOf(product) === 'approved' ? (
+                          <a
+                            className="icon-btn"
+                            href={`/produit/${product.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Voir ${product.name}`}
+                          >
+                            <Eye size={16} />
+                          </a>
+                        ) : null}
+                        {statusOf(product) !== 'approved' ? (
+                          <button
+                            type="button"
+                            className="icon-btn icon-btn--ok"
+                            onClick={() => handleStatus(product, 'approved')}
+                            aria-label={`Publier ${product.name}`}
+                            title="Publier sur le site"
+                          >
+                            <Check size={16} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            onClick={() => handleStatus(product, 'rejected')}
+                            aria-label={`Retirer ${product.name}`}
+                            title="Retirer de la vue des visiteurs"
+                          >
+                            <EyeOff size={16} />
+                          </button>
+                        )}
                         <button
                           type="button"
                           className="icon-btn"
@@ -704,6 +823,14 @@ export default function Admin() {
                     </div>
                   </div>
                 </div>
+                {editing?.imageOriginal && editing.imageOriginal !== form.image ? (
+                  <small className="image-original">
+                    Visuel publicitaire généré depuis la photo de la chaîne.{' '}
+                    <a href={editing.imageOriginal} target="_blank" rel="noreferrer">
+                      Comparer avec la photo d’origine
+                    </a>
+                  </small>
+                ) : null}
               </div>
 
               <div className="field field--check field--full">
