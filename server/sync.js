@@ -4,6 +4,7 @@ import path from 'node:path'
 import {
   PRODUCT_IMAGES_DIR,
   normalizeText,
+  readProducts,
   readSyncState,
   upsertWhatsAppProducts,
   writeSyncState,
@@ -28,8 +29,8 @@ const DEFAULT_CHANNELS = [
   },
 ]
 
-const MAX_IMAGES_PER_RUN = 30
-const MAX_SCROLL_STEPS = 70
+const MAX_IMAGES_PER_RUN = 45
+const MAX_SCROLL_STEPS = 140
 
 const status = {
   running: false,
@@ -403,9 +404,15 @@ async function collectMessages(cdp, channel, { knownIds = new Set(), stopWhenSee
     if (!frame || frame.error) break
     for (const message of frame.messages || []) {
       const existing = messages.get(message.id)
-      if (!existing) messages.set(message.id, { ...message, order: messages.size })
-      else if ((message.txt || '').length > (existing.txt || '').length) {
-        Object.assign(existing, { txt: message.txt })
+      if (!existing) {
+        messages.set(message.id, { ...message, order: messages.size })
+      } else {
+        // Une image peut n’être chargée qu’au passage suivant : on conserve
+        // l’information dès qu’elle apparaît, même si le texte est inchangé.
+        existing.hasImage = existing.hasImage || message.hasImage
+        if ((message.txt || '').length > (existing.txt || '').length) {
+          existing.txt = message.txt
+        }
       }
     }
 
@@ -440,11 +447,11 @@ async function collectMessages(cdp, channel, { knownIds = new Set(), stopWhenSee
           continue
         }
       }
-      if (sameTop >= 12) break
+      if (sameTop >= 20) break
     } else {
       sameTop = 0
     }
-    if (same >= 20) break
+    if (same >= 40) break
     await cdp.evaluate(`(() => {
       const panel = document.querySelector('#main [data-testid="conversation-panel-messages"]');
       if (!panel) return false;
@@ -689,6 +696,9 @@ export function parseCandidates(rows, seenIds = new Set()) {
     const category = detectCategory(text)
     const name = buildName(text, category, codes)
     if (!name || name.length < 5) return
+    // Les annonces uniquement promotionnelles (« Juste 2000f… », « Avec
+    // seulement 1500f… ») ne décrivent aucun article : on ne crée pas de fiche.
+    if (/^(juste|avec seulement|seulement|voici|profitez|des maintenant|pour ceux|ceux qui)\b/i.test(name)) return
     const confidence = codes.length > 0 || category !== 'Maison & Rangement' ? 'haute' : 'moyenne'
 
     candidates.push({
@@ -861,6 +871,17 @@ export async function runWhatsAppSync(options = {}) {
     const errors = []
     let imagesCaptured = 0
 
+    // On priorise les fiches qui n’ont encore aucune photo : sans cela, la
+    // limite d’images par passage était consommée par les produits déjà
+    // illustrés et les nouveaux articles restaient sans visuel.
+    const existingProducts = readProducts()
+    const productsWithImage = new Set(
+      existingProducts.filter((product) => product.image && product.sourceId).map((p) => p.sourceId),
+    )
+    const productsWithoutImage = new Set(
+      existingProducts.filter((product) => !product.image && product.sourceId).map((p) => p.sourceId),
+    )
+
     for (const channel of configs) {
       try {
         const header = await ensureChannel(cdp, channel)
@@ -872,15 +893,24 @@ export async function runWhatsAppSync(options = {}) {
         const withImages = attachImages(candidates, rows)
 
         let captured = 0
-        for (const candidate of candidates) {
+        const toCapture = candidates
+          .filter((candidate) => candidate.imageMessageId)
+          .filter((candidate) => !productsWithImage.has(candidate.sourceId))
+          .sort(
+            (a, b) =>
+              Number(!productsWithoutImage.has(a.sourceId)) -
+              Number(!productsWithoutImage.has(b.sourceId)),
+          )
+        for (const candidate of toCapture) {
           if (imagesCaptured >= MAX_IMAGES_PER_RUN) break
-          if (!candidate.imageMessageId) continue
           const visual = await captureImage(cdp, candidate.imageMessageId)
           if (visual) {
             candidate.image = visual.image
             candidate.imageOriginal = visual.imageOriginal
             captured += 1
             imagesCaptured += 1
+            productsWithImage.add(candidate.sourceId)
+            productsWithoutImage.delete(candidate.sourceId)
           }
         }
 

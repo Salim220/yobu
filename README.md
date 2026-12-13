@@ -77,6 +77,11 @@ Chaque photo récupérée depuis une chaîne est transformée automatiquement en
 - aucun texte, logo, prix ni caractéristique ajouté par le générateur.
 
 Les visuels sont enregistrés à côté des photos dans `public/images/products/` (préfixe `ad-`).
+La synchronisation traite en priorité les fiches qui n’ont encore aucune photo. Si l’annonce
+d’origine ne contient aucune image exploitable, la fiche reste affichée avec la mention
+« Photo à venir » : ajoutez une photo depuis l’admin ou attendez une nouvelle publication du
+fournisseur.
+
 Pour rattraper les produits synchronisés avant cette fonctionnalité :
 
 ```bash
