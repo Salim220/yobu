@@ -1,5 +1,7 @@
 # Yobu — vitrine e-commerce
 
+Code source : <https://github.com/Salim220/yobu>
+
 Site vitrine pour **Yobu** (bazar, électroménager, audio, maison) avec catalogue filtrable,
 commande via WhatsApp et espace d’administration du catalogue.
 
@@ -22,6 +24,17 @@ Production :
 ```bash
 npm run build
 npm start          # sert l’API et le site compilé sur http://localhost:3001
+```
+
+## Mise en ligne
+
+Le site complet (API, admin, synchronisation WhatsApp) a besoin d’un serveur **Node.js** :
+GitHub Pages ne peut pas exécuter l’API. Sur un service Node ou un VPS :
+
+```bash
+npm install
+npm run build
+ADMIN_PASSWORD="un-mot-de-passe-solide" npm start
 ```
 
 ## Administration

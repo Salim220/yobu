@@ -233,32 +233,31 @@ const clickChannelsTabExpr = `(() => {
   return !!button;
 })()`
 
-// La liste des chaînes est virtualisée : une chaîne suivie mais sans activité
-// récente peut ne pas être rendue dans l’onglet « Chaînes ». On la retrouve
-// alors par la recherche globale.
-const searchChannelExpr = (name) => `(() => {
-  const input = document.querySelector('input[aria-label="Rechercher"]')
-    || document.querySelector('input[aria-label="Rechercher ou démarrer une discussion"]')
-    || document.querySelector('#side input[type="text"]');
-  if (!input) return false;
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-  input.focus();
-  setter.call(input, '');
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  setter.call(input, ${JSON.stringify(name)});
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  return true;
+const clickDiscussionsTabExpr = `(() => {
+  const button = [...document.querySelectorAll('button')].find(
+    (el) => (el.getAttribute('aria-label') || '') === 'Discussions',
+  );
+  button?.click();
+  return !!button;
 })()`
 
-const clearSearchExpr = `(() => {
-  const input = document.querySelector('input[aria-label="Rechercher"]')
-    || document.querySelector('input[aria-label="Rechercher ou démarrer une discussion"]')
-    || document.querySelector('#side input[type="text"]');
+// La liste des chaînes est virtualisée : une chaîne suivie mais sans activité
+// récente peut ne pas être rendue dans l’onglet « Chaînes ». On la retrouve
+// alors par la recherche de l’onglet « Chaînes ».
+const searchChannelExpr = (name) => `(() => {
+  const inputs = [...document.querySelectorAll('[data-testid="chat-list-search-container"] input, #side input[type="text"]')];
+  const input = inputs.find((el) => el.getBoundingClientRect().width > 0) || inputs[0];
   if (!input) return false;
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-  setter.call(input, '');
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  input.blur();
+  input.focus();
+  input.select();
+  const inserted = document.execCommand('insertText', false, ${JSON.stringify(name)});
+  if (!inserted) {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(input, '');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    setter.call(input, ${JSON.stringify(name)});
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
   return true;
 })()`
 
@@ -293,36 +292,32 @@ async function ensureChannel(cdp, channel) {
     }
   }
 
-  // 1) La chaîne est peut-être déjà visible dans la liste des discussions.
-  for (let attempt = 0; attempt < 2 && !header; attempt += 1) {
-    const clicked = await cdp.evaluate(clickChannelExpr(channel.name))
-    if (!clicked) break
-    await waitForHeader()
-  }
-  if (header) return header
-
-  // 2) Onglet « Chaînes » : liste complète des chaînes suivies.
+  // Remise à zéro : après une recherche, le tiroir « Chaînes » peut rester
+  // fermé alors que l’onglet semble actif. On repasse par « Discussions ».
+  await cdp.evaluate(clickDiscussionsTabExpr)
+  await sleep(800)
   await cdp.evaluate(clickChannelsTabExpr)
-  await sleep(1800)
+  await sleep(2000)
+
+  // 1) Liste des chaînes suivies.
   for (let attempt = 0; attempt < 3 && !header; attempt += 1) {
     const clicked = await cdp.evaluate(clickChannelExpr(channel.name))
     if (clicked) await waitForHeader(12)
-    if (!header) await sleep(600)
+    if (!header) await sleep(700)
   }
   if (header) return header
 
-  // 3) Recherche globale : retrouve une chaîne suivie absente de la liste
-  // virtualisée (par exemple si elle n’a aucun message non lu).
+  // 2) Recherche de l’onglet « Chaînes » : retrouve une chaîne suivie absente
+  // de la liste virtualisée (par exemple si elle n’a aucun message non lu).
   const searched = await cdp.evaluate(searchChannelExpr(channel.name))
   if (searched) {
-    await sleep(2200)
+    await sleep(2400)
     for (let attempt = 0; attempt < 3 && !header; attempt += 1) {
       const clicked = await cdp.evaluate(clickChannelExpr(channel.name))
       if (clicked) await waitForHeader(12)
-      if (!header) await sleep(800)
+      if (!header) await sleep(900)
     }
   }
-  await cdp.evaluate(clearSearchExpr)
   if (header) return header
 
   throw new Error(
@@ -622,7 +617,7 @@ function buildName(text, category, codes) {
     return 'Étagère de rangement'
   }
   if (/seau/.test(t)) {
-    const litres = t.match(/\b(\d{1,2})\s?l\b/)
+    const litres = t.match(/\b(\d{1,2})\s?(?:l|litres?)\b/)
     return litres ? `Seau avec couvercle ${litres[1]} L` : 'Seau avec couvercle'
   }
   if (/tuyau/.test(t)) return 'Tuyau d’arrosage'
@@ -636,7 +631,7 @@ function buildName(text, category, codes) {
   if (/passoir/.test(t)) return 'Passoire de cuisine'
   if (/bac|plastique/.test(t)) {
     if (/sachet|conservation/.test(t)) return 'Sachets plastiques'
-    const litres = t.match(/\b(\d{2,3})\s?l\b/)
+    const litres = t.match(/\b(\d{2,3})\s?(?:l|litres?)\b/)
     return litres && Number(litres[1]) >= 10 ? `Bac plastique ${litres[1]} L` : 'Bac plastique'
   }
   if (code) return `Article ${code}`
@@ -649,8 +644,10 @@ function buildName(text, category, codes) {
 function fallbackName(text) {
   let phrase = cleanCaption(text)
     .split(/[.!?\n]/)[0]
+    // Un prix cité au milieu d’une phrase marque la fin de la désignation.
+    .replace(/\s+(?:à|a|pour)\s*\d[\d .,]*.*$/i, ' ')
     .replace(
-      /\b(imm[ée]diatement|disponibles?|de retour|est de retour|d[ée]j[àa] l[àa]+|prix kdo+|kdo+|liquidation|mes amours|mes humains(?: pr[ée]f[ée]r[ée]s)?|les gens|la famille|sur vous|pour vous)\b.*$/gi,
+      /\b(imm[ée]diatement|disponibles?|de retour|est de retour|d[ée]j[àa] l[àa]+|prix kdo+|kdo+|liquidation|liquider|mes amours|mes humains(?: pr[ée]f[ée]r[ée]s)?|les gens|la famille|sur vous|pour vous)\b.*$/gi,
       ' ',
     )
     .replace(/\s+[àa]\s*(?:seulement|peine)?\s*\d[\d .]*\s*(?:f|fcfa|cfa|francs?)\b.*$/gi, ' ')
@@ -660,6 +657,7 @@ function fallbackName(text) {
     .replace(/\b(votre|vos|ton|tes|mon|mes)\s+/gi, '')
     .replace(/\s+(?:est|sont)\s*$/gi, '')
     .replace(/\s+et\s+autres?\b/gi, '')
+    .replace(/\s+(?:à|a|de|du|des|le|la|les|pour|avec|et|ou|en|sur|dans|que|qui|sont|est)$/gi, '')
     .replace(/\s+/g, ' ')
     .trim()
   if (phrase.length > 56 && phrase.includes(',')) {
@@ -676,7 +674,7 @@ function fallbackName(text) {
 
 export function parseCandidates(rows, seenIds = new Set()) {
   const candidates = []
-  const ignored = /(tiktok|abonnez|momo|faux compte|arnaque|livraison chez nous|reouverture|boutique de porto|concours|jeu concours|direct live|c.est fini|il ne reste plus)/i
+  const ignored = /(tiktok|abonnez|momo|faux compte|arnaque|livraison chez nous|reouverture|boutique de porto|concours|jeu concours|direct live|c.est fini|il ne reste plus|nous vendons|du genre)/i
 
   rows.forEach((message, index) => {
     if (seenIds.has(message.id)) return
