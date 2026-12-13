@@ -48,7 +48,10 @@ export default function Home() {
               L’équipement qui fait <em>tourner la maison</em>.
             </h1>
             <p>
-              
+              Bienvenue sur Yobu ! 
+              Découvrez une sélection de produits pour tous les goûts et tous les besoins. 
+              Trouvez facilement vos coups de cœur, profitez d’un shopping simple et faites-vous plaisir en quelques clics.
+              Votre prochaine bonne trouvaille est ici !
             </p>
             <div className="hero-actions">
               <Link to="/catalogue" className="btn btn--primary btn--lg">
