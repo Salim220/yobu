@@ -3,7 +3,7 @@
 Yobu tourne sur une VM Ubuntu avec Node.js, nginx (HTTPS), un service systemd et un disque persistant.
 Le catalogue, les demandes de commande et les images sont conservés sur la VM, même après redémarrage ou mise à jour du code.
 
-> ⚠️ La synchronisation WhatsApp automatique ne peut pas tourner sur cette VM : elle lit WhatsApp Desktop installé sur votre PC. Elle reste désactivée sur le serveur (`AUTO_SYNC=0`). Vous pouvez importer le catalogue depuis le PC avec `push-data.ps1` (voir plus bas).
+> ⚠️ La synchronisation WhatsApp ne peut pas tourner sur cette VM : elle lit WhatsApp Desktop installé sur votre PC. Le serveur est configuré avec `AUTO_SYNC=0` et `WA_SYNC_AVAILABLE=0` : l’admin affiche « Synchro à lancer depuis le PC » au lieu d’un bouton qui échouerait. Importez le catalogue depuis le PC avec `push-data.ps1` (voir plus bas). Toutes les autres fonctions (site, catalogue, admin, commandes, images) restent opérationnelles.
 
 ## 1. Créer la VM (console Oracle)
 
@@ -92,7 +92,7 @@ Données persistantes sur la VM :
 | `/var/lib/yobu/data/orders.json` | demandes de commande |
 | `/var/lib/yobu/uploads/` | photos importées dans l’admin |
 | `/var/lib/yobu/images/products/` | visuels produits |
-| `/etc/yobu.env` | mot de passe admin et réglages |
+| `/etc/yobu.env` | mot de passe admin et réglages (`WA_SYNC_AVAILABLE=0`) |
 
 Sauvegarde rapide (à programmer en cron si souhaité) :
 

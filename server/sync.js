@@ -66,6 +66,8 @@ export function syncStatus() {
   return {
     ...status,
     autoSync: process.env.AUTO_SYNC !== '0',
+    // Sur un serveur distant, WhatsApp Desktop n'est pas accessible : l'API le signale à l'admin.
+    available: process.env.WA_SYNC_AVAILABLE !== '0',
     channels: channels.map((channel) => channel.name),
     channel: channels.map((channel) => channel.name).join(', '),
   }

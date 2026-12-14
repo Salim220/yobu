@@ -302,6 +302,12 @@ app.get('/api/sync/status', auth, (_req, res) => {
 
 let runningSync = null
 app.post('/api/sync', auth, async (req, res) => {
+  if (process.env.WA_SYNC_AVAILABLE === '0') {
+    return res.status(503).json({
+      error:
+        'Synchronisation indisponible sur ce serveur : lancez-la depuis le PC où WhatsApp Desktop est connecté, puis transférez le catalogue.',
+    })
+  }
   if (runningSync) {
     return res.status(409).json({ error: 'Une synchronisation est déjà en cours.' })
   }

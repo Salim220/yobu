@@ -68,6 +68,7 @@ export default function Admin() {
   const [syncInfo, setSyncInfo] = useState(null)
   const [syncing, setSyncing] = useState(false)
   const [syncFeedback, setSyncFeedback] = useState(null)
+  const syncAvailable = syncInfo?.available !== false
 
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
@@ -504,8 +505,9 @@ export default function Admin() {
             <p>
               Dernière synchronisation : <strong>{relativeDate(syncInfo?.state?.lastRun)}</strong>
               {syncInfo?.state?.lastRun ? ` (${formatDate(syncInfo.state.lastRun)})` : ''}.
-              L’automatisation s’exécute tous les 3 jours lorsque WhatsApp Desktop est
-              ouvert sur ce PC.
+              {syncAvailable
+                ? ' L’automatisation s’exécute tous les 3 jours lorsque WhatsApp Desktop est ouvert sur ce PC.'
+                : ' La lecture des chaînes se fait depuis le PC où WhatsApp Desktop est connecté, puis le catalogue est transféré vers ce serveur.'}
             </p>
             {syncInfo?.channels?.length ? (
               <p className="sync-channels">
@@ -525,13 +527,26 @@ export default function Admin() {
             ) : null}
           </div>
           <div className="sync-panel__actions">
-            <button type="button" className="btn btn--wa" onClick={() => runSync(false)} disabled={syncing}>
-              {syncing ? <Loader2 size={17} className="spin" /> : <RefreshCw size={17} />}
-              {syncing ? 'Synchronisation…' : 'Synchroniser'}
-            </button>
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => runSync(true)} disabled={syncing}>
-              Tout relire
-            </button>
+            {syncAvailable ? (
+              <>
+                <button type="button" className="btn btn--wa" onClick={() => runSync(false)} disabled={syncing}>
+                  {syncing ? <Loader2 size={17} className="spin" /> : <RefreshCw size={17} />}
+                  {syncing ? 'Synchronisation…' : 'Synchroniser'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  onClick={() => runSync(true)}
+                  disabled={syncing}
+                >
+                  Tout relire
+                </button>
+              </>
+            ) : (
+              <span className="sync-panel__note">
+                Synchro à lancer depuis le PC
+              </span>
+            )}
           </div>
         </section>
 

@@ -233,6 +233,16 @@
   color: #fff;
 }
 
+.sync-panel__note {
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  max-width: 220px;
+}
+
 .sync-last {
   margin-top: 4px;
   font-size: 12.5px !important;
