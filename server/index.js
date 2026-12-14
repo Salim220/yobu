@@ -7,6 +7,7 @@ import multer from 'multer'
 import {
   CATEGORIES,
   DATA_FILE,
+  PRODUCT_IMAGES_DIR,
   UPLOAD_DIR,
   createProduct,
   isPublished,
@@ -289,12 +290,9 @@ app.post('/api/upload', auth, (req, res) => {
 })
 
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }))
-// les photos synchronisées depuis WhatsApp sont écrites dans public/images
+// les photos synchronisées depuis WhatsApp sont écrites dans le dossier des visuels
 // après le build : on les sert directement pour qu’elles restent visibles.
-app.use(
-  '/images',
-  express.static(path.resolve(import.meta.dirname, '..', 'public', 'images'), { maxAge: '7d' }),
-)
+app.use('/images', express.static(path.dirname(PRODUCT_IMAGES_DIR), { maxAge: '7d' }))
 
 /* ------------------------------------------------------------------ sync */
 

@@ -5,10 +5,16 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT_DIR = path.resolve(__dirname, '..')
-export const DATA_DIR = path.join(__dirname, 'data')
-export const UPLOAD_DIR = path.join(__dirname, 'uploads')
+// En production, ces chemins peuvent pointer vers un disque persistant hors du dépôt
+// (voir deploy/oracle/) pour ne jamais écraser les données modifiées dans l'admin.
+const runtimeDir = (name, fallback) => (process.env[name] ? path.resolve(process.env[name]) : fallback)
+export const DATA_DIR = runtimeDir('YOBU_DATA_DIR', path.join(__dirname, 'data'))
+export const UPLOAD_DIR = runtimeDir('YOBU_UPLOAD_DIR', path.join(__dirname, 'uploads'))
 export const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
-export const PRODUCT_IMAGES_DIR = path.join(PUBLIC_DIR, 'images', 'products')
+export const PRODUCT_IMAGES_DIR = runtimeDir(
+  'YOBU_PRODUCT_IMAGES_DIR',
+  path.join(PUBLIC_DIR, 'images', 'products'),
+)
 export const DATA_FILE = path.join(DATA_DIR, 'products.json')
 export const SEED_FILE = path.join(DATA_DIR, 'seed-products.json')
 export const SYNC_STATE_FILE = path.join(DATA_DIR, 'sync-state.json')

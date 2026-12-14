@@ -38,6 +38,11 @@ npm run build
 ADMIN_PASSWORD="un-mot-de-passe-solide" npm start
 ```
 
+Pour un hébergement gratuit **permanent** avec URL fixe, données persistantes et HTTPS, utilisez une VM
+Oracle Cloud Always Free : la procédure complète est dans [`deploy/oracle/README.md`](deploy/oracle/README.md).
+Les chemins de données peuvent être déplacés hors du dépôt avec `YOBU_DATA_DIR`, `YOBU_UPLOAD_DIR`
+et `YOBU_PRODUCT_IMAGES_DIR` (utile pour ne pas écraser le catalogue modifié dans l’admin lors d’une mise à jour).
+
 ## Administration
 
 - URL : `/admin`
