@@ -857,10 +857,10 @@
     grid-template-columns: 1fr;
   }
 
-  .admin-table th:nth-child(2),
-  .admin-table td:nth-child(2),
-  .admin-table th:nth-child(5),
-  .admin-table td:nth-child(5) {
+  .admin-table:not(.order-table) th:nth-child(2),
+  .admin-table:not(.order-table) td:nth-child(2),
+  .admin-table:not(.order-table) th:nth-child(5),
+  .admin-table:not(.order-table) td:nth-child(5) {
     display: none;
   }
 
@@ -870,5 +870,334 @@
 
   .admin-modal__panel {
     padding: 18px;
+  }
+}
+
+/* ---------------------------------------------------------- onglets admin */
+
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f6f4f0;
+  border: 1px solid var(--line, #e8e2d8);
+}
+
+.admin-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted, #6c6c78);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.admin-tabs button:hover {
+  color: var(--ink, #17171d);
+}
+
+.admin-tabs button.is-active {
+  background: #fff;
+  color: var(--ink, #17171d);
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.25);
+}
+
+.admin-tab-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--orange, #f25c05);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------- commandes */
+
+.order-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.order-stats .admin-stat {
+  padding: 14px 16px;
+  border-top: 3px solid transparent;
+}
+
+.order-stats .admin-stat strong {
+  font-size: 24px;
+}
+
+.order-stats .admin-stat span {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.order-stats .admin-stat--new {
+  border-top-color: #3b82f6;
+}
+
+.order-stats .admin-stat--confirmed {
+  border-top-color: #d97706;
+}
+
+.order-stats .admin-stat--delivered {
+  border-top-color: #1a7a3e;
+}
+
+.order-stats .admin-stat--cancelled {
+  border-top-color: #b53a2b;
+}
+
+.orders-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  align-items: start;
+}
+
+.order-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line, #e8e2d8);
+}
+
+.order-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e8e2d8);
+  background: #fff;
+  color: var(--muted, #6c6c78);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.order-filter:hover {
+  border-color: #d8d0c2;
+  color: var(--ink, #17171d);
+}
+
+.order-filter span {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f1ede5;
+  font-size: 11px;
+}
+
+.order-filter.is-active {
+  background: var(--ink, #17171d);
+  border-color: var(--ink, #17171d);
+  color: #fff;
+}
+
+.order-filter.is-active span {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.order-pill {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-pill--new {
+  background: #e8f0ff;
+  color: #1d4ed8;
+}
+
+.order-pill--confirmed {
+  background: #fff4d6;
+  color: #96610a;
+}
+
+.order-pill--delivered {
+  background: #eaf7ee;
+  color: #1a7a3e;
+}
+
+.order-pill--cancelled {
+  background: #fdeceb;
+  color: #b53a2b;
+}
+
+.order-date {
+  display: block;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.order-clicks {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted, #6c6c78);
+  font-size: 11px;
+}
+
+.order-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.order-table .admin-product {
+  min-width: 180px;
+}
+
+.orders-side {
+  display: grid;
+  gap: 14px;
+}
+
+.orders-side-card {
+  background: #fff;
+  border: 1px solid var(--line, #e8e2d8);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.orders-side-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.orders-side-card p {
+  color: var(--muted, #6c6c78);
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
+.orders-side-card p + p {
+  margin-top: 8px;
+}
+
+.orders-side-card--info {
+  background: linear-gradient(145deg, #fff9f1, #fff);
+  border-color: #f4ddc2;
+}
+
+.order-top-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.order-top-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.order-top-rank {
+  width: 18px;
+  text-align: center;
+  color: var(--muted, #6c6c78);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.order-top-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+
+.order-top-copy {
+  min-width: 0;
+}
+
+.order-top-copy strong {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+
+.order-top-copy small {
+  display: block;
+  color: var(--muted, #6c6c78);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.order-side-empty {
+  color: var(--muted, #6c6c78);
+  font-size: 12.5px;
+}
+
+@media (max-width: 1080px) {
+  .orders-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-side {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .order-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .admin-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 620px) {
+  .orders-side {
+    grid-template-columns: 1fr;
+  }
+
+  .order-table th:nth-child(1),
+  .order-table td:nth-child(1),
+  .order-table th:nth-child(3),
+  .order-table td:nth-child(3) {
+    display: none;
+  }
+
+  .order-row-actions {
+    justify-content: flex-start;
   }
 }

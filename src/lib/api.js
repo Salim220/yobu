@@ -91,6 +91,15 @@ export const api = {
   sync(token, full = false) {
     return request('/sync', { method: 'POST', body: { full }, token })
   },
+  adminOrders(token) {
+    return request('/admin/orders', { token })
+  },
+  setOrderStatus(id, status, token) {
+    return request(`/admin/orders/${id}`, { method: 'PATCH', body: { status }, token })
+  },
+  deleteOrder(id, token) {
+    return request(`/admin/orders/${id}`, { method: 'DELETE', token })
+  },
   reset(token) {
     return request('/products/reset', { method: 'POST', token })
   },

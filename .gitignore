@@ -25,6 +25,7 @@ dist-ssr
 
 # Données d’exécution et fichiers importés
 server/data/sync-state.json
+server/data/orders.json
 server/data/*.tmp
 server/uploads/*
 !server/uploads/.gitkeep

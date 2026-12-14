@@ -23,6 +23,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon'
 import { api, getToken, setToken } from '../lib/api'
 import { CATEGORIES } from '../lib/constants'
 import { formatDate, formatPrice, relativeDate } from '../lib/format'
+import AdminOrders from './AdminOrders'
 import './admin.css'
 
 const EMPTY_FORM = {
@@ -59,6 +60,10 @@ export default function Admin() {
   const [categoryFilter, setCategoryFilter] = useState('Tous')
   const [statusFilter, setStatusFilter] = useState('Tous')
   const [approving, setApproving] = useState(false)
+  const [view, setView] = useState('catalogue')
+
+  const [orders, setOrders] = useState([])
+  const [ordersLoading, setOrdersLoading] = useState(false)
 
   const [syncInfo, setSyncInfo] = useState(null)
   const [syncing, setSyncing] = useState(false)
@@ -77,6 +82,7 @@ export default function Admin() {
     setToken('')
     setTokenState('')
     setProducts([])
+    setOrders([])
     setSyncInfo(null)
   }, [])
 
@@ -107,11 +113,29 @@ export default function Admin() {
     [logout],
   )
 
+  const loadOrders = useCallback(
+    async (sessionToken = token) => {
+      if (!sessionToken) return
+      setOrdersLoading(true)
+      try {
+        const list = await api.adminOrders(sessionToken)
+        setOrders(list)
+      } catch (error) {
+        if (error.status === 401) logout()
+        else setToast(error.message || 'Impossible de charger les commandes.')
+      } finally {
+        setOrdersLoading(false)
+      }
+    },
+    [logout, token],
+  )
+
   useEffect(() => {
     if (!token) return
     loadProducts()
     loadSync(token)
-  }, [token, loadProducts, loadSync])
+    loadOrders(token)
+  }, [token, loadProducts, loadSync, loadOrders])
 
   useEffect(() => {
     if (!toast) return undefined
@@ -142,6 +166,11 @@ export default function Admin() {
       synced: products.filter((product) => product.source === 'whatsapp-channel').length,
     }),
     [products, pendingCount],
+  )
+
+  const newOrders = useMemo(
+    () => orders.filter((order) => order.status === 'new').length,
+    [orders],
   )
 
   async function handleLogin(event) {
@@ -364,8 +393,28 @@ export default function Admin() {
         <div className="admin-header__inner">
           <div className="admin-header__brand">
             <Logo compact />
-            <span className="admin-badge">Gestion catalogue</span>
+            <span className="admin-badge">Espace gestion</span>
           </div>
+          <nav className="admin-tabs" aria-label="Sections de gestion">
+            <button
+              type="button"
+              className={view === 'catalogue' ? 'is-active' : undefined}
+              onClick={() => setView('catalogue')}
+            >
+              Catalogue
+            </button>
+            <button
+              type="button"
+              className={view === 'orders' ? 'is-active' : undefined}
+              onClick={() => {
+                setView('orders')
+                loadOrders()
+              }}
+            >
+              Commandes
+              {newOrders ? <span className="admin-tab-badge">{newOrders}</span> : null}
+            </button>
+          </nav>
           <div className="admin-header__actions">
             <Link to="/" className="btn btn--ghost btn--sm">
               Voir la boutique
@@ -378,6 +427,17 @@ export default function Admin() {
       </header>
 
       <main className="admin-main">
+        {view === 'orders' ? (
+          <AdminOrders
+            token={token}
+            orders={orders}
+            loading={ordersLoading}
+            onReload={() => loadOrders()}
+            onUnauthorized={logout}
+            onToast={setToast}
+          />
+        ) : (
+          <>
         <section className="admin-hero">
           <div>
             <span className="eyebrow eyebrow--plain">Tableau de bord</span>
@@ -697,6 +757,8 @@ export default function Admin() {
             <span>{filtered.length} produit(s) affiché(s) sur {products.length}</span>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {formOpen ? (

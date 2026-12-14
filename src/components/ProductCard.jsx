@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ShoppingBag } from 'lucide-react'
 import { formatPrice, orderLink } from '../lib/format'
+import { trackOrder } from '../lib/orders'
 import WhatsAppIcon from './WhatsAppIcon'
 
 export default function ProductCard({ product, eager = false }) {
@@ -46,7 +47,10 @@ export default function ProductCard({ product, eager = false }) {
             href={orderLink(product)}
             target="_blank"
             rel="noreferrer"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(event) => {
+              event.stopPropagation()
+              trackOrder(product, 'card')
+            }}
           >
             <WhatsAppIcon size={16} />
             Commander

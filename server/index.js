@@ -16,6 +16,7 @@ import {
   updateProduct,
   writeProducts,
 } from './store.js'
+import { ORDER_STATUSES, deleteOrder, listOrders, recordOrderClick, updateOrder } from './orders.js'
 import { runWhatsAppSync, syncStatus } from './sync.js'
 
 const PORT = Number(process.env.PORT) || 3001
@@ -88,6 +89,25 @@ app.post('/api/login', loginLimiter, (req, res) => {
   res.json({ token: sign({ exp: Date.now() + TOKEN_TTL_MS }), expiresIn: TOKEN_TTL_MS })
 })
 
+// Les demandes sont publiques : on limite les abus sans bloquer un visiteur
+// qui hésite et reclique sur plusieurs articles.
+const orderHits = new Map()
+function orderLimiter(req, res, next) {
+  const key = req.ip || 'unknown'
+  const now = Date.now()
+  const entry = orderHits.get(key) || { count: 0, first: now }
+  if (now - entry.first > 10 * 60 * 1000) {
+    entry.count = 0
+    entry.first = now
+  }
+  if (entry.count >= 120) {
+    return res.status(429).json({ error: 'Trop de demandes. Réessayez plus tard.' })
+  }
+  entry.count += 1
+  orderHits.set(key, entry)
+  next()
+}
+
 /* -------------------------------------------------------------- products */
 
 app.get('/api/categories', (_req, res) => {
@@ -126,6 +146,46 @@ app.get('/api/products/:idOrSlug', (req, res) => {
   const product = list.find((p) => p.id === key || p.slug === key)
   if (!product || !isPublished(product)) return res.status(404).json({ error: 'Produit introuvable.' })
   res.json(publicProduct(product))
+})
+
+/* --------------------------------------------------------------- commandes */
+
+app.post('/api/orders', orderLimiter, (req, res) => {
+  const productId = String(req.body?.productId || '')
+  const visitorId = String(req.body?.visitorId || '').slice(0, 80)
+  const source = ['product', 'card', 'home'].includes(req.body?.source) ? req.body.source : 'site'
+  const product = readProducts().find((entry) => entry.id === productId)
+  if (!product || !isPublished(product)) {
+    return res.status(404).json({ error: 'Produit introuvable.' })
+  }
+  const result = recordOrderClick({
+    product,
+    visitorId,
+    source,
+    ip: req.ip,
+    userAgent: req.get('user-agent') || '',
+  })
+  res.status(result.merged ? 200 : 201).json({ ok: true, id: result.order.id, merged: result.merged })
+})
+
+app.get('/api/admin/orders', auth, (_req, res) => {
+  res.json(listOrders())
+})
+
+app.patch('/api/admin/orders/:id', auth, (req, res) => {
+  const status = String(req.body?.status || '')
+  if (!ORDER_STATUSES.includes(status)) {
+    return res.status(400).json({ error: 'Statut de commande inconnu.' })
+  }
+  const order = updateOrder(req.params.id, { status, note: req.body?.note })
+  if (!order) return res.status(404).json({ error: 'Demande introuvable.' })
+  res.json(order)
+})
+
+app.delete('/api/admin/orders/:id', auth, (req, res) => {
+  const removed = deleteOrder(req.params.id)
+  if (!removed) return res.status(404).json({ error: 'Demande introuvable.' })
+  res.json({ ok: true, removed: { id: removed.id, productName: removed.productName } })
 })
 
 app.get('/api/admin/products', auth, (_req, res) => {
@@ -266,6 +326,7 @@ app.get('/api/health', (_req, res) => {
     ok: true,
     products: list.filter(isPublished).length,
     pending: list.filter((product) => !isPublished(product)).length,
+    newOrders: listOrders().filter((order) => order.status === 'new').length,
   })
 })
 

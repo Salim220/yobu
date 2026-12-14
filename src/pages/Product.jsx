@@ -14,6 +14,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon'
 import { api } from '../lib/api'
 import { STORES } from '../lib/constants'
 import { formatPrice, orderLink, whatsappLink } from '../lib/format'
+import { trackOrder } from '../lib/orders'
 
 export default function Product() {
   const { slug } = useParams()
@@ -130,6 +131,7 @@ export default function Product() {
                 href={orderLink(product)}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackOrder(product, 'product')}
               >
                 <WhatsAppIcon size={20} />
                 Commander sur WhatsApp
