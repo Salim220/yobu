@@ -33,3 +33,6 @@ server/uploads/*
 # Variables d’environnement
 .env
 .env.*
+
+# Logs de synchronisation automatique
+deploy/oracle/logs/

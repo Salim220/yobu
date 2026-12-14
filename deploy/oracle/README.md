@@ -82,6 +82,28 @@ Ce script envoie :
 
 Il **ne touche pas** à `orders.json` : les demandes enregistrées sur la VM sont préservées.
 
+### Automatiser cette étape (recommandé)
+
+Sur le PC, en **PowerShell administrateur** :
+
+```powershell
+.\deploy\oracle\install-auto-sync.ps1 `
+  -Server "IP_PUBLIQUE" `
+  -SshKey "C:\cles\yobu_key" `
+  -LocalPassword "mot-de-passe-admin-du-PC"
+```
+
+Cela crée la tâche Windows **Yobu Auto Sync** : tous les 3 jours à 03 h, elle ouvre si besoin WhatsApp Desktop,
+lance la synchro sur le serveur local, puis transfère le catalogue vers la VM. Le catalogue en ligne se met
+à jour sans intervention, même si vous éteignez le PC juste après.
+
+- Par défaut : tous les **3 jours à 03:00**. Personnalisez avec `-DaysInterval 2` et `-At '20:30'`.
+- Le mot de passe admin local est stocké dans la variable utilisateur `YOBU_ADMIN_PASSWORD`.
+- La tâche s’exécute dans votre session Windows : WhatsApp Desktop doit pouvoir se lancer.
+- Logs : `deploy/oracle/logs/auto-sync-AAAAAMMJJ.log`.
+- Test sans effet : `.\deploy\oracle\auto-sync.ps1 -Server "IP_PUBLIQUE" -DryRun`.
+- Arrêt : `Unregister-ScheduledTask -TaskName 'Yobu Auto Sync' -Confirm:$false`.
+
 ## 6. Stockage et sauvegardes
 
 Données persistantes sur la VM :
